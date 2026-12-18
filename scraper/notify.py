@@ -35,6 +35,23 @@ def discord(new, site_url=None):
         requests.post(hook, json={"content": content, "embeds": embeds}, timeout=30).raise_for_status()
 
 
+def daily_summary(todays, status, site_url=None):
+    """End-of-day check-in: today's new matches, or 'no new listings today'."""
+    hook = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not hook:
+        return
+    if not todays:
+        msg = "🌙 End of day: no new listings today."
+    else:
+        lines = [f"• ${l['price']:,} · {l.get('beds')}bd/{l.get('baths')}ba · {l.get('address') or l.get('title')} — <{l['url']}>"
+                 for l in todays[:10]]
+        more = f"\n…and {len(todays) - 10} more" if len(todays) > 10 else ""
+        msg = f"🌙 End of day: {len(todays)} new matching home(s) today\n" + "\n".join(lines) + more
+    if site_url:
+        msg += f"\nAll matches: {site_url}"
+    requests.post(hook, json={"content": msg[:1990]}, timeout=30).raise_for_status()
+
+
 def heartbeat(status, site_url=None):
     """Post a short 'scan ran, nothing new' message."""
     hook = os.environ.get("DISCORD_WEBHOOK_URL")

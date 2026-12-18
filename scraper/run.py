@@ -7,7 +7,7 @@ import json
 import os
 import sys
 import traceback
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from .score import evaluate
@@ -20,6 +20,14 @@ SOURCES = {"zillow": zillow, "craigslist": craigslist}
 
 def load(p, default):
     return json.loads(p.read_text()) if p.exists() else default
+
+
+def _local_date(iso):
+    """UTC ISO timestamp (e.g. 2026-12-18T17:30+00:00) -> local calendar date, or None."""
+    try:
+        return datetime.fromisoformat(iso).astimezone().date()
+    except (TypeError, ValueError):
+        return None
 
 
 def load_env():
@@ -86,7 +94,7 @@ def main():
     if new_matches and "--no-alert" not in sys.argv and not first_run:
         new_matches.sort(key=lambda l: -l["score"])
         notify.discord(new_matches, os.environ.get("SITE_URL"))
-    elif ("--no-alert" not in sys.argv and
+    elif ("--no-alert" not in sys.argv and "--end-of-day" not in sys.argv and
           ("--heartbeat" in sys.argv or os.environ.get("HEARTBEAT", "").lower() in ("1", "true", "always"))):
         try:
             notify.heartbeat(status, os.environ.get("SITE_URL"))
@@ -96,6 +104,15 @@ def main():
         known[l["id"]]["alerted"] = True
     db["initialized"] = True
     db_path.write_text(json.dumps(db, indent=1, default=str))
+    if "--end-of-day" in sys.argv:
+        todays = sorted((l for l in known.values() if l.get("match") and _local_date(l.get("first_seen")) == date.today()),
+                        key=lambda l: -l.get("score", 0))
+        print(f"end of day: {len(todays)} new matches today")
+        if "--no-alert" not in sys.argv:
+            try:
+                notify.daily_summary(todays, status, os.environ.get("SITE_URL"))
+            except Exception as e:
+                print(f"daily summary failed: {e.__class__.__name__}: {e}")
     if all(not v.startswith("ok") for v in status.values()):
         sys.exit("All sources failed")
 
