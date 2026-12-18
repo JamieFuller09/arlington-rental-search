@@ -48,6 +48,13 @@
   .new { color:#fff; background:#2563eb; font-size:11px; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
   .note { font-size:12px; color:var(--mute); margin-top:8px; }
   @media (max-width: 800px) { .wrap { grid-template-columns:1fr; } aside { border-right:0; border-bottom:1px solid var(--line); } }
+  .sites { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:14px; }
+  .sites h3 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); }
+  .sites .links { display:flex; flex-wrap:wrap; gap:6px; }
+  .sites a { text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:14px; background:#fafaf8; }
+  .sites a:hover { border-color:var(--acc); color:var(--acc); }
+  .sites a small { color:var(--mute); }
+  .sites p { margin:6px 0 0; font-size:12px; color:var(--mute); }
 </style>
 </head>
 <body>
@@ -99,6 +106,7 @@
   <p class="note" id="savenote">Sliders filter this page right away. "Use these for alerts" copies the settings and opens <code>docs/criteria.json</code> on GitHub so you can paste and commit; Discord alerts use the new settings from the next scan.</p>
 </aside>
 <main>
+  <div id="sites" class="sites"></div>
   <div id="map"></div>
   <p class="summary" id="summary"></p>
   <div class="cards" id="cards"></div>
@@ -202,7 +210,38 @@ async function save() {
   $("savenote").textContent = repo ? "Settings copied. In the GitHub tab: select all, paste, and Commit changes." : "Settings copied to clipboard. Paste them into criteria.json and commit.";
 }
 
+function siteLinks() {
+  const max = C.stretch_rent, b = C.min_beds, ba = C.min_baths, box = C.search_box, a = C.anchor;
+  const house = C.home_types.includes("house"), town = C.home_types.includes("townhouse");
+  const zq = {pagination:{}, isMapVisible:true, isListVisible:true, mapBounds:box, filterState:{
+    fr:{value:true}, fsba:{value:false}, fsbo:{value:false}, nc:{value:false}, cmsn:{value:false}, auc:{value:false}, fore:{value:false},
+    beds:{min:b}, baths:{min:ba}, mp:{max}, sf:{value:house}, tow:{value:town}, mf:{value:false}, con:{value:false},
+    apa:{value:false}, apco:{value:false}, land:{value:false}, manu:{value:false}}};
+  const cl = new URLSearchParams({cat:"apa", lat:a.lat, lon:a.lon, radius:3, min_bedrooms:b, min_bathrooms:ba, max_price:max});
+  if (house) cl.append("housing_type", 6);
+  if (town) cl.append("housing_type", 9);
+  cl.append("housing_type", 4);
+  const rfTypes = [house && "house", town && "townhouse"].filter(Boolean).join("+") || "house";
+  const k = n => (n/1000).toFixed(1).replace(/\.0$/, "") + "k";
+  return [
+    ["Zillow", "https://www.zillow.com/arlington-va/rentals/?searchQueryState=" + encodeURIComponent(JSON.stringify(zq)), "also feeds HotPads & Trulia"],
+    ["Craigslist", "https://www.craigslist.org/search/city/arlington-va?" + cl, "owner listings, 3 mi of Clarendon"],
+    ["Apartments.com", `https://www.apartments.com/houses-townhomes/arlington-va/${b}-bedrooms-${Math.floor(ba)}-bathrooms-under-${max}/`, ""],
+    ["Redfin 22201", `https://www.redfin.com/zipcode/22201/rentals/filter/property-type=${rfTypes},max-price=${k(max)},min-beds=${b},min-baths=${ba}`, "Clarendon, Lyon Park/Village, Court House"],
+    ["Redfin 22203", `https://www.redfin.com/zipcode/22203/rentals/filter/property-type=${rfTypes},max-price=${k(max)},min-beds=${b},min-baths=${ba}`, "Ballston, Ashton Heights"],
+    ["HotPads", "https://hotpads.com/arlington-va/houses-for-rent", "set filters there"],
+    ["Facebook Marketplace", `https://www.facebook.com/marketplace/arlington/propertyrentals?minBedrooms=${b}&maxPrice=${max}&exact=false`, "needs login"],
+    ["Reddit lease takeovers", "https://www.reddit.com/r/nova/search/?q=arlington%20house%20lease%20takeover&sort=new", "r/nova"],
+  ];
+}
+function renderSites() {
+  $("sites").innerHTML = `<h3>Search the sites yourself</h3><div class="links">` +
+    siteLinks().map(([n,u,t]) => `<a href="${u}" target="_blank" rel="noopener" title="${t}">${n}${t?` <small>· ${t}</small>`:""}</a>`).join("") +
+    `</div><p>Links use your current slider settings. Zillow and Craigslist are scanned automatically; the rest are for manual checks.</p>`;
+}
+
 function render() {
+  renderSites();
   localStorage.setItem("criteria", JSON.stringify(C));
   const showAll=$("show_all").checked, showGone=$("show_gone").checked;
   let rows = Object.values(DB.listings).map(evaluate).filter(l => (showGone || l.active !== false) && (showAll || !l.hard.length));
