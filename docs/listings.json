@@ -1,7 +1,8 @@
 {
  "updated": "2026-12-18T17:30+00:00",
  "status": {
-  "seed": "browser snapshot Dec 18"
+  "zillow": "ok (28)",
+  "craigslist": "ok (4)"
  },
  "initialized": true,
  "listings": {
@@ -814,8 +815,7 @@
    ],
    "notes": [],
    "reasons": [
-    "porch/deck",
-    "available Feb 14"
+    "porch/deck"
    ],
    "match": false,
    "parking_ok": true,
@@ -1104,6 +1104,193 @@
    "match": false,
    "parking_ok": null,
    "laundry_ok": null
+  },
+  "zillow:51818488": {
+   "id": "zillow:51818488",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/Falls-Church-VA-22044/51818488_zpid/",
+   "address": "(undisclosed Address), Falls Church, VA 22044",
+   "price": 4500.0,
+   "beds": 4,
+   "baths": 3.0,
+   "lat": null,
+   "lon": null,
+   "home_type": "house",
+   "sqft": 3048.0,
+   "photo": "https://photos.zillowstatic.com/fp/d74f47ce789db1c524a26f1ab1cd7534-p_e.jpg",
+   "days_listed": 5,
+   "parking": "",
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "Outstanding 4BR/3BA home in sparkling condition in a quiet, desirable Falls Church, VA 22044 neighborhood near Arlington Blvd and Route 7 with an active community. Beautiful hardwood floors and 2 fireplaces. Upgraded kitchen features granite countertops. Spacious primary bedroom with a cathedral/vaulted ceiling and plenty of natural light. No Basement.\n\nTenants are required to obtain and maintain renters insurance throughout the duration of their tenancy.",
+   "lease": "1 Year",
+   "available": "2026-12-13",
+   "first_seen": "2026-12-18T17:30+00:00",
+   "last_seen": "2026-12-18T17:30+00:00",
+   "has_yard": false,
+   "has_porch": false,
+   "parking_ok": null,
+   "laundry_ok": true,
+   "score": 75,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [
+    "parking not confirmed"
+   ],
+   "reasons": [],
+   "match": false,
+   "active": true
+  },
+  "craigslist:wCHmy8j68RGOhoCmMU2cDA": {
+   "id": "craigslist:wCHmy8j68RGOhoCmMU2cDA",
+   "source": "Craigslist",
+   "url": "https://www.craigslist.org/view/d/arlington-upstairs-basement-we-rent-by/wCHmy8j68RGOhoCmMU2cDA",
+   "title": "Upstairs $4,550 - Basement $1,850 - We rent by floor, or the whole hou",
+   "address": "district of columbia",
+   "price": 4550,
+   "lat": 38.882557,
+   "lon": -77.136933,
+   "beds": 5,
+   "baths": 3.0,
+   "description": "QR Code Link to This Post \n             \n             \n         \n\n   Upstairs $4,550 - Basement $1,850 - We rent by floor, or the whole house  \n   1132 N Kentucky St, Arlington, VA 22205 \n   4550.00 / Month \n   5 BEDROOMS | 3 BATHROOMS \n    Interested? Fill out this form :  https://renter.turbotenant.com/general-prescreener/T3duZXI6MTMyODA0OQ==?property=358c0f98-4540-49fd-bfcd-e9cc5986471c&amp;source=cl  \n    Have questions? Contact the Landlord :  https://rental.turbotenant.com/p/1132-n-kentucky-st-arlington-va/358c0f98-4540-49fd-bfcd-e9cc5986471c?source=craigslist  \n   \n    Property Description:  \n   We rent whole house or by floor,  or besment.long term or short term \nUp $4,550, Bsmt $1,850, \nWatch the video  a full detailed explanation:  https://youtu.be/GPaWe2P07Bw \nCall or text the owner seven oh three five nine three zero nine zero \u2014   show contact info \n, or email him   show contact info \n. He prefers text or phone it's faster to reach you.\nCardinal Elementary School (2 minutes), Swanson Middle School (2 minutes), Yorktown High School (7 minutes).\nClose to the military base. Pentagon 10 minutes, Balston Metro 5 minutes, Fort Meyer 11 minutes.\nSecurity deposit: The security deposit payment is the same amount as the rent payment. You will receive a receipt for your deposit, and with that receipt you will get your money back after you hand back the house. If any damage happens, money may be taken from the deposit to cover it \u2014 but we will not take anything unless we talk with you and reach an agreement with you, so any deduction will be with your knowledge. You may  ask the owner about dividing the deposit into several payments \u2014 there is no guarantee, but he may agree to negotiate it.\nPuede alquilar la planta superior por $4,550, o el s\u00f3tano por $1,850 \u2014 puede alquilar por piso, no necesita alquilar la casa completa. Si alquila la casa completa, pueden vivir hasta 9 personas. Hay mucho trabajo en esta zona y se beneficiar\u00e1 mucho de ella. Las escuelas est\u00e1n muy",
+   "parking": "monthly cats are OK - purrr house dogs are OK - wooof w/d in unit wheelchair accessible air conditioning",
+   "laundry": "monthly cats are OK - purrr house dogs are OK - wooof w/d in unit wheelchair accessible air conditioning",
+   "home_type": "house",
+   "has_laundry": true,
+   "available": "2026-12-18",
+   "first_seen": "2026-12-18T17:30+00:00",
+   "last_seen": "2026-12-18T17:30+00:00",
+   "station": "East Falls Church",
+   "walk_min": 28.6,
+   "walk_to_anchor_min": 58.9,
+   "has_yard": false,
+   "has_porch": false,
+   "parking_ok": null,
+   "laundry_ok": true,
+   "score": 61,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [
+    "parking not confirmed"
+   ],
+   "reasons": [],
+   "match": false,
+   "active": true
+  },
+  "craigslist:99uWfe9oaWF8Bc51TmM2th": {
+   "id": "craigslist:99uWfe9oaWF8Bc51TmM2th",
+   "source": "Craigslist",
+   "url": "https://www.craigslist.org/view/d/washington-spacious-elegant-br-35-bath/99uWfe9oaWF8Bc51TmM2th",
+   "title": "Spacious Elegant 6 Br/3.5 bath Tudor Townhouse w/Deck Georgetown U",
+   "address": "Georgetown - Foxhall",
+   "price": 4995,
+   "lat": 38.911689,
+   "lon": -77.082578,
+   "beds": 6,
+   "baths": 3.5,
+   "description": "QR Code Link to This Post \n             \n             \n         \nSpacious Elegant 6 Br/3 1/2 bath Tudor Townhouse w/Deck close to Georgetown University and Hospital \n4422 Greenwich Parkway NW, Washington, DC 20007 \n \nWelcome to this spacious 6-bedroom, 3.5 bathroom Tudor townhouse located in the Georgetown area in Foxhall Village. This large, charming home features hardwood floors throughout, providing a warm and inviting atmosphere. Light-filled living and Dining rooms. The kitchen features a gas range perfect for those gourmet meals and a dishwasher for clean up. Your bedroom quarters are on the upper levels. 3 bedrooms on the second level with a renovated bathroom. The primary bedroom has 3 closets plus a window bench seat perfect for curling up with a good book. The top floor, with its sloped roof line, has two more bedrooms with a full bathroom. The basement has your 6th bedroom with a full bath, as well as laundry and storage. With 4 tandem parking spaces included, you'll never have to worry about finding a spot after a long day. Step outside onto the deck and take in the fresh air or relax in the private yard. Located close to Georgetown University/Hospital and the French/German Embassies, this townhouse offers the perfect blend of comfort and convenience. Radiator heat and window A/C. Don't miss out on the opportunity to call this beautiful house your new home. 2,252 Total square feet. \n \nTAKE A YOUTUBE VIDEO TOUR - https://youtu.be/ale7fFsSIok \n \nFirst Level: Entry, Living Room (15' 3\" x 13' 8\"), Dining Room (12' 3\" x 18'), Kitchen, Powder 1/2 bath Room, and access to Deck/Backyard/Parking. \nSecond Level: Three Bedrooms (Primary-17' x 12', #2- 11' x 10' 7\" also #3- 7'3\" x 12' 6\") and Hall Bathroom. Third Level: Two Bedrooms ( 13' x 12' 6\" &amp; 18' x 12' 7\") and Hall Bathroom \nLower Level: One Bedroom (9'x18\") with full Bath plus Storage Area and Laundry. \n4422 Greenwich Parkway Northwest has a Walk Score of 54 out of 100. This location is Somewhat Walkable",
+   "parking": "$54 application fee per person, Credit and Background Check monthly townhouse w/d in unit off-street parking no smoking air conditioning",
+   "laundry": "$54 application fee per person, Credit and Background Check monthly townhouse w/d in unit off-street parking no smoking air conditioning",
+   "home_type": "house",
+   "has_parking": true,
+   "has_laundry": true,
+   "first_seen": "2026-12-18T17:30+00:00",
+   "last_seen": "2026-12-18T17:30+00:00",
+   "station": "Rosslyn",
+   "walk_min": 31.9,
+   "walk_to_anchor_min": 48.6,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 74,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "craigslist:Ilqn-j768RGKYfcnvtyhEw": {
+   "id": "craigslist:Ilqn-j768RGKYfcnvtyhEw",
+   "source": "Craigslist",
+   "url": "https://www.craigslist.org/view/d/arlington-wonderful-house-in-convenient/Ilqn-j768RGKYfcnvtyhEw",
+   "title": "Wonderful House in a Convenient Location!",
+   "address": "district of columbia",
+   "price": 4800,
+   "lat": 38.86235,
+   "lon": -77.092233,
+   "beds": 6,
+   "baths": 3.0,
+   "description": "QR Code Link to This Post \n             \n             \n         \n\n   Wonderful House in a Convenient Location!  \n   904 S. Glebe Road, Arlington, VA 22204 \n   4800.00 / Month \n   6 BEDROOMS | 3 BATHROOMS \n    Interested? Fill out this form :  https://renter.turbotenant.com/general-prescreener/T3duZXI6MTE5MzAyOQ==?property=aa302020-231a-4281-8580-ffc4c5b5e3c7&amp;source=cl  \n    Have questions? Contact the Landlord :  https://rental.turbotenant.com/p/904-s.-glebe-road-arlington-va/aa302020-231a-4281-8580-ffc4c5b5e3c7?source=craigslist  \n   \n    Property Description:  \n   Charming Arlington Home in an Unbeatable Location!\n\nWelcome to 904 S Glebe Road, a beautifully situated Arlington home offering the perfect combination of comfort, convenience, and location.\nEnjoy easy access to Washington, D.C., Pentagon City, Crystal City, Amazon HQ2, National Landing, major commuter routes, shopping, dining, and entertainment\u2014all while enjoying the space and privacy of a residential neighborhood.\nThere is plenty of space for a large household, extended family, roommates, or those who need dedicated home-office and guest spaces. The home also features a private backyard, perfect for relaxing, entertaining, or enjoying some outdoor space. \nParking is a major plus\u2014plenty of onsite parking means you won't have to worry about the daily hassle of finding a spot.\nWhether you're relocating to the area, working in D.C., or simply looking for a convenient and comfortable place to call home, 904 S Glebe Road puts you right in the heart of everything Arlington has to offer.\n\n\n \n    Property Type : Single Family \n    Pets : No Pets Allowed \n    Smoking : OUTSIDE_ONLY \n    Lease Term : \n   \n       4800.00 / Month \n       4800.00 Deposit \n       Lease Length: One Year \n       Available: 01/01/2027 \n       Occupancy Limit: 10 People \n   \n    Utilities Included : \n    \n    Appliances : \n    Dishwasher   Range Oven   Microwave   Garbage Disposal   Refrigerator   Washer   Dryer   Freezer  \n    Ameni",
+   "parking": "monthly house w/d in unit off-street parking air conditioning",
+   "laundry": "monthly house w/d in unit off-street parking air conditioning",
+   "home_type": "house",
+   "has_parking": true,
+   "has_laundry": true,
+   "first_seen": "2026-12-18T17:30+00:00",
+   "last_seen": "2026-12-18T17:30+00:00",
+   "station": "Virginia Square",
+   "walk_min": 40.1,
+   "walk_to_anchor_min": 44.2,
+   "has_yard": true,
+   "has_porch": false,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 74,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard"
+   ],
+   "match": false,
+   "active": true
+  },
+  "craigslist:wo1HzHmLy44X757kGJiah4": {
+   "id": "craigslist:wo1HzHmLy44X757kGJiah4",
+   "source": "Craigslist",
+   "url": "https://www.craigslist.org/view/d/arlington-4br-2ba-westover-house-min/wo1HzHmLy44X757kGJiah4",
+   "title": "4BR 2BA Westover house 5 min walk to EFC Metro Immediate occupancy",
+   "address": "East Falls Church, Westover",
+   "price": 3695,
+   "lat": 38.887857,
+   "lon": -77.149719,
+   "beds": 4,
+   "baths": 2.0,
+   "description": "QR Code Link to This Post \n             \n             \n         \nConvenient young professional or family rental house short walk to East Falls Church Metro and walkable to the incredible original Washington DC suburb village of Westover/Highland Park/Fostoria area - with shops and 7 restaurants!, post office, Walgreens, grocery store, fabulous library and weekly farmers market!   Easy access to bike trails and W&amp;OD trail - commute to DC - connect at the end of your street! \n \n4 BR/2 Bath North Arlington cape cod walk to East Falls Church metro house is available for rent. \n \nNewly painted, new lower level rec room and bedroom carpet and new roof! \n \nRent listed is first month special with rent escalating to final regular rent of $3995/month.  Rent escalation pace/final price is negotiable for outstanding candidates and depending upon lease term/ocupancy. \n \nImmediate occupancy available with lease duration of from 6 months to 18 months possible.   1 months rent security deposit required. \n \nConvenient three level Arlington cape cod house with many newer features for rent 3.5 blocks to East Falls Church Metro Station - between East Falls church Metro and Westover Village. House on safe, quiet, stable residential street with three bedroom slots available now.   Fenced in yard for a dog and cat OK too, with monthly pet rent and deposit.  $1500 deposit and stringent carpet requirements for lower level with new carpet.   Great yard for kids to play in or have friends over to the firepit/ cookout/cocktail party. \n \nAvailable now. 1 month's rent security deposit required at lease signing. Background Questionnaire, rental and character references checked and approved. \n \nNo junk fees, no hassles, no gotchas, no bait and switch, no apartment complex drama, no parking hassles. The owners are two nearby families, and engineers/family guys, own and manage the house - and want you to be satisfied with a decent, fair, functional, rental housing experience. \n \nAvailable for se",
+   "parking": "monthly cats are OK - purrr house dogs are OK - wooof w/d in unit off-street parking no smoking",
+   "laundry": "monthly cats are OK - purrr house dogs are OK - wooof w/d in unit off-street parking no smoking",
+   "home_type": "house",
+   "has_parking": true,
+   "has_laundry": true,
+   "available": "2026-12-18",
+   "first_seen": "2026-12-18T17:30+00:00",
+   "last_seen": "2026-12-18T17:30+00:00",
+   "station": "East Falls Church",
+   "walk_min": 10.6,
+   "walk_to_anchor_min": 76.4,
+   "has_yard": true,
+   "has_porch": false,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 93,
+   "hard_fail": [],
+   "notes": [],
+   "reasons": [
+    "yard"
+   ],
+   "match": true,
+   "active": true,
+   "alerted": true
   }
  }
 }
