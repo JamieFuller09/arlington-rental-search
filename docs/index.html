@@ -55,6 +55,12 @@
   .sites a:hover { border-color:var(--acc); color:var(--acc); }
   .sites a small { color:var(--mute); }
   .sites p { margin:6px 0 0; font-size:12px; color:var(--mute); }
+  #map.full { position:fixed !important; inset:0; width:100vw !important; height:100vh !important; z-index:2000; border-radius:0; margin:0; }
+  .map-btn { background:#fff; border:2px solid rgba(0,0,0,.2); border-radius:4px; width:34px; height:34px; font-size:18px; line-height:28px; text-align:center; cursor:pointer; }
+  .metro-icon { width:22px; height:22px; box-sizing:border-box; border-radius:50%; background:#fff; color:#111; font:700 12px/16px system-ui,sans-serif; text-align:center; border:3px solid #111; box-shadow:0 1px 3px rgba(0,0,0,.35); }
+  .card.selected { outline:3px solid #2563eb; outline-offset:-1px; box-shadow:0 4px 14px rgba(37,99,235,.25); }
+  .card .pin { color:#2563eb; font-size:12px; font-weight:600; flex:0 0 auto; flex-direction:row; justify-content:space-between; align-items:center; }
+  .pin button { font-size:12px; padding:0 6px; border:0; background:none; color:var(--mute); text-decoration:underline; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -122,7 +128,7 @@ const STATIONS = {
 };
 const LINE_COLORS = {orange:"#f97316", silver:"#94a3b8", blue:"#2563eb", yellow:"#eab308"};
 const RX = { yard:/back ?yard|fenced yard|yard|garden|lawn/i, porch:/porch|deck|patio/i };
-let C0, C, DB, map, layer;
+let C0, C, DB, map, layer, lastRows = [], selectedId = null;
 const $ = id => document.getElementById(id);
 const money = n => "$" + Math.round(n).toLocaleString();
 
@@ -249,12 +255,27 @@ function render() {
   rows.sort((a,b) => sort==="price" ? a.price-b.price : sort==="walk" ? (a.walk_min??99)-(b.walk_min??99) : sort==="new" ? (b.first_seen||"").localeCompare(a.first_seen||"") : (a.hard.length-b.hard.length) || b.score-a.score);
   const matches = rows.filter(l=>!l.hard.length).length;
   $("summary").textContent = `${matches} matching home${matches===1?"":"s"}` + (showAll ? ` · ${rows.length-matches} others shown dimmed` : "") + ` · ${Object.keys(DB.listings).length} homes tracked`;
+  lastRows = rows;
+  renderCards();
+  drawMap(rows);
+}
+
+function selectHouse(id) {
+  selectedId = id;
+  renderCards();
+  if (id && !$("map").classList.contains("full")) document.querySelector(".card.selected")?.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function renderCards() {
+  const rows = selectedId ? [...lastRows].sort((a,b) => (b.id===selectedId) - (a.id===selectedId)) : lastRows;
   const recent = Date.now() - 3*864e5;
   $("cards").innerHTML = rows.map(l => {
     const cls = l.score>=75?"":l.score>=55?"mid":"low";
     const chip = (ok, label) => `<span class="chip ${ok===true?"ok":ok===false?"no":"q"}">${label}${ok===true?" ✓":ok===false?" ✗":" ?"}</span>`;
     const isNew = l.first_seen && new Date(l.first_seen) > recent;
-    return `<div class="card ${l.hard.length?"dim":""}">
+    const sel = l.id === selectedId;
+    return `<div class="card ${l.hard.length?"dim":""} ${sel?"selected":""}">
+      ${sel?`<div class="body pin" style="padding-bottom:0">📍 Selected on map <button onclick="selectHouse(null)">clear</button></div>`:""}
       ${l.photo?`<img loading="lazy" src="${l.photo}" alt="">`:""}
       <div class="body">
         <div class="top"><span class="price">${money(l.price)} <span class="pp">${money(l.price/4)}/person</span></span><span class="score ${cls}" title="Match score">${l.score}</span></div>
@@ -265,7 +286,14 @@ function render() {
         <div class="facts">${l.source}${l.active===false?" · no longer listed":""}</div>
       </div></div>`;
   }).join("");
-  drawMap(rows);
+}
+
+function toggleFull(btn) {
+  const full = $("map").classList.toggle("full");
+  btn.innerHTML = full ? "✕" : "⛶"; btn.title = full ? "Exit full screen (Esc)" : "Full screen";
+  document.body.style.overflow = full ? "hidden" : "";
+  setTimeout(() => map.invalidateSize(), 50);
+  if (!full && selectedId) $("summary").scrollIntoView({block:"start"});
 }
 
 function drawMap(rows) {
@@ -273,12 +301,23 @@ function drawMap(rows) {
   if (!map) {
     map = L.map("map").setView([C.anchor.lat, C.anchor.lon], 14);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"© OpenStreetMap"}).addTo(map);
-    for (const [n,[la,lo,lines]] of Object.entries(STATIONS))
-      L.circleMarker([la,lo],{radius:6,color:"#111",weight:2,fillColor:LINE_COLORS[lines[0]],fillOpacity:1}).bindTooltip("Ⓜ "+n).addTo(map);
+    for (const [n,[la,lo,lines]] of Object.entries(STATIONS)) {
+      const icon = L.divIcon({className:"", iconSize:[22,22], iconAnchor:[11,11],
+        html:`<div class="metro-icon" style="border-color:${LINE_COLORS[lines[0]]}">M</div>`});
+      L.marker([la,lo],{icon, zIndexOffset:-100}).bindTooltip(`${n} (${lines.join("/")})`).addTo(map);
+    }
+    const Full = L.Control.extend({options:{position:"topright"}, onAdd() {
+      const b = L.DomUtil.create("div","map-btn"); b.title = "Full screen"; b.innerHTML = "⛶";
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = () => toggleFull(b);
+      return b; }});
+    map.addControl(new Full());
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && $("map").classList.contains("full")) toggleFull(document.querySelector(".map-btn")); });
   }
   if (layer) layer.remove();
   layer = L.layerGroup(rows.filter(l=>l.lat).map(l => L.circleMarker([l.lat,l.lon],{radius:8,weight:1,color:"#fff",
       fillColor: l.hard.length?"#9ca3af":l.score>=75?"#0f766e":"#ca8a04", fillOpacity:.9})
+    .on("click", () => selectHouse(l.id))
     .bindPopup(`<b>${money(l.price)}</b> · ${l.beds}bd/${l.baths}ba<br><a href="${l.url}" target="_blank">${l.address||l.title}</a><br>~${Math.round(l.walk_min)} min to ${l.station}`))).addTo(map);
 }
 
