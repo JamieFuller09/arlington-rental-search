@@ -1,0 +1,35 @@
+import os
+
+from curl_cffi import requests
+
+
+def _line(l):
+    bits = [f"**${l['price']:,}** (${l['price'] // 4:,}/person)", f"{l.get('beds')}bd/{l.get('baths')}ba"]
+    if l.get("walk_min") is not None:
+        bits.append(f"~{round(l['walk_min'])} min to {l['station']}")
+    flags = []
+    flags.append("parking ✅" if l.get("parking_ok") else "parking ❓")
+    flags.append("laundry ✅" if l.get("laundry_ok") else "laundry ❓")
+    if l.get("has_yard"):
+        flags.append("yard")
+    if l.get("has_porch"):
+        flags.append("porch/deck")
+    if l.get("available"):
+        flags.append(f"avail {l['available']}")
+    return " · ".join(bits), " · ".join(flags)
+
+
+def discord(new, site_url=None):
+    hook = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not hook or not new:
+        return
+    for i in range(0, len(new), 10):  # Discord allows 10 embeds per message
+        embeds = []
+        for l in new[i:i + 10]:
+            head, flags = _line(l)
+            embeds.append({"title": f"[{l['score']}] {l.get('address') or l.get('title')}"[:250],
+                           "url": l["url"], "description": f"{head}\n{flags}\n_{l['source']}_",
+                           "color": 0x2ecc71 if l["score"] >= 75 else 0xf1c40f,
+                           **({"thumbnail": {"url": l["photo"]}} if l.get("photo") else {})})
+        content = f"🏠 {len(new)} new matching home(s)" + (f" · [all listings]({site_url})" if site_url else "") if i == 0 else None
+        requests.post(hook, json={"content": content, "embeds": embeds}, timeout=30).raise_for_status()

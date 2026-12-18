@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arlington House Hunt</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mute:#6b7280; --line:#e5e3dc; --acc:#0f766e; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header .meta { color:var(--mute); font-size:13px; }
+  .wrap { display:grid; grid-template-columns: 300px 1fr; gap:0; min-height:calc(100vh - 60px); }
+  aside { background:var(--card); border-right:1px solid var(--line); padding:16px 18px; overflow:auto; }
+  aside h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:18px 0 8px; }
+  aside h2:first-child { margin-top:0; }
+  .ctl { margin-bottom:12px; }
+  .ctl label { display:flex; justify-content:space-between; font-size:14px; }
+  .ctl output { font-weight:600; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--acc); }
+  .tog { display:flex; align-items:center; gap:8px; font-size:14px; margin:6px 0; cursor:pointer; }
+  .tog input { accent-color:var(--acc); width:16px; height:16px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  select, input[type=text], input[type=date], button { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { cursor:pointer; }
+  button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { padding:16px 20px; overflow:auto; }
+  #map { height:300px; border-radius:10px; border:1px solid var(--line); margin-bottom:14px; }
+  .summary { color:var(--mute); margin:0 0 10px; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.dim { opacity:.55; }
+  .card img { width:100%; height:150px; object-fit:cover; background:#ddd; }
+  .card .body { padding:10px 12px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .card .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .price { font-size:18px; font-weight:700; }
+  .pp { color:var(--mute); font-size:13px; font-weight:400; }
+  .score { font-weight:700; border-radius:999px; padding:2px 9px; font-size:13px; color:#fff; background:var(--acc); }
+  .score.mid { background:#ca8a04; } .score.low { background:#9ca3af; }
+  .addr a { color:inherit; font-weight:600; text-decoration:none; } .addr a:hover { text-decoration:underline; }
+  .facts { color:var(--mute); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+  .chip { font-size:12px; padding:1px 7px; border-radius:999px; background:#eef2f1; }
+  .chip.ok { background:#dcfce7; } .chip.q { background:#fef3c7; } .chip.no { background:#fee2e2; }
+  .new { color:#fff; background:#2563eb; font-size:11px; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+  .note { font-size:12px; color:var(--mute); margin-top:8px; }
+  @media (max-width: 800px) { .wrap { grid-template-columns:1fr; } aside { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 Arlington House Hunt</h1>
+  <span class="meta" id="meta">Loading…</span>
+</header>
+<div class="wrap">
+<aside>
+  <h2>Budget (whole house)</h2>
+  <div class="ctl"><label>Max rent <output id="o_max_rent"></output></label><input type="range" id="max_rent" min="3000" max="8000" step="100"></div>
+  <div class="ctl"><label>Ideal rent <output id="o_ideal_rent"></output></label><input type="range" id="ideal_rent" min="3000" max="8000" step="100"></div>
+  <div class="ctl"><label>Stretch for a great spot <output id="o_stretch_rent"></output></label><input type="range" id="stretch_rent" min="3000" max="9000" step="100"></div>
+
+  <h2>Size</h2>
+  <div class="ctl"><label>Bedrooms (min) <output id="o_min_beds"></output></label><input type="range" id="min_beds" min="2" max="6" step="1"></div>
+  <div class="ctl"><label>Bathrooms (min) <output id="o_min_baths"></output></label><input type="range" id="min_baths" min="1" max="4" step="0.5"></div>
+
+  <h2>Location</h2>
+  <div class="ctl"><label>Max walk to Metro <output id="o_max_walk_min"></output></label><input type="range" id="max_walk_min" min="5" max="30" step="1"></div>
+  <div class="ctl"><label>Leeway for a great spot <output id="o_walk_leeway_min"></output></label><input type="range" id="walk_leeway_min" min="0" max="15" step="1"></div>
+  <div class="row" id="lines"></div>
+
+  <h2>Home</h2>
+  <label class="tog"><input type="checkbox" data-type="house"> House</label>
+  <label class="tog"><input type="checkbox" data-type="townhouse"> Townhouse</label>
+  <label class="tog"><input type="checkbox" id="prefer_house"> Prefer a standalone house</label>
+
+  <h2>Must-haves</h2>
+  <label class="tog"><input type="checkbox" id="require_parking"> Parking (off-street)</label>
+  <label class="tog"><input type="checkbox" id="require_laundry"> Laundry in the home</label>
+
+  <h2>Nice to have</h2>
+  <label class="tog"><input type="checkbox" id="want_yard"> Backyard</label>
+  <label class="tog"><input type="checkbox" id="want_porch"> Porch or deck</label>
+
+  <h2>Move-in</h2>
+  <div class="ctl"><label>Target date</label><input type="date" id="move_in_target"></div>
+  <div class="ctl"><label>Window ± <output id="o_move_in_window_days"></output></label><input type="range" id="move_in_window_days" min="0" max="60" step="1"></div>
+
+  <h2>Show</h2>
+  <label class="tog"><input type="checkbox" id="show_all"> Include homes that fail filters (dimmed)</label>
+  <label class="tog"><input type="checkbox" id="show_gone"> Include homes no longer listed</label>
+  <div class="ctl"><label>Sort by</label>
+    <select id="sort"><option value="score">Best match</option><option value="price">Price</option><option value="walk">Walk to Metro</option><option value="new">Newest</option></select></div>
+
+  <h2>Alerts</h2>
+  <div class="row"><button class="primary" id="save">Use these for alerts</button><button id="reset">Reset</button></div>
+  <p class="note" id="savenote">Sliders filter this page right away. "Use these for alerts" copies the settings and opens <code>docs/criteria.json</code> on GitHub so you can paste and commit; Discord alerts use the new settings from the next scan.</p>
+</aside>
+<main>
+  <div id="map"></div>
+  <p class="summary" id="summary"></p>
+  <div class="cards" id="cards"></div>
+</main>
+</div>
+<script>
+const STATIONS = {
+  "Rosslyn":[38.8964,-77.0712,["orange","silver","blue"]], "Court House":[38.8909,-77.0846,["orange","silver"]],
+  "Clarendon":[38.8867,-77.0954,["orange","silver"]], "Virginia Square":[38.8829,-77.1030,["orange","silver"]],
+  "Ballston":[38.8821,-77.1117,["orange","silver"]], "East Falls Church":[38.8859,-77.1568,["orange","silver"]],
+  "Arlington Cemetery":[38.8843,-77.0632,["blue"]], "Pentagon":[38.8691,-77.0538,["blue","yellow"]],
+  "Pentagon City":[38.8630,-77.0597,["blue","yellow"]], "Crystal City":[38.8580,-77.0511,["blue","yellow"]],
+};
+const LINE_COLORS = {orange:"#f97316", silver:"#94a3b8", blue:"#2563eb", yellow:"#eab308"};
+const RX = { yard:/back ?yard|fenced yard|yard|garden|lawn/i, porch:/porch|deck|patio/i };
+let C0, C, DB, map, layer;
+const $ = id => document.getElementById(id);
+const money = n => "$" + Math.round(n).toLocaleString();
+
+function walk(a, b) {
+  const R=6371000, r=Math.PI/180, dp=(b[0]-a[0])*r, dl=(b[1]-a[1])*r;
+  const h=Math.sin(dp/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dl/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h))*1.3/80;
+}
+function nearest(l) {
+  let best=null;
+  for (const [n,[la,lo,lines]] of Object.entries(STATIONS)) {
+    if (!lines.some(x => C.lines.includes(x))) continue;
+    const m = walk([l.lat,l.lon],[la,lo]);
+    if (!best || m < best[1]) best=[n,m];
+  }
+  return best;
+}
+// Mirrors scraper/score.py so the page and the alerts agree.
+function evaluate(l) {
+  const text = [l.description,l.parking,l.laundry,l.outdoor,l.title].filter(Boolean).join(" ");
+  const st = l.lat ? nearest(l) : null;
+  const wm = st ? st[1] : null;
+  const anchor = l.lat ? walk([l.lat,l.lon],[C.anchor.lat,C.anchor.lon]) : null;
+  const hard=[], reasons=[];
+  if ((l.beds||0) < C.min_beds) hard.push("too few beds");
+  if ((l.baths||0) < C.min_baths) hard.push("too few baths");
+  if (!l.price || l.price > C.stretch_rent) hard.push("over budget");
+  if (l.home_type && !C.home_types.includes(l.home_type)) hard.push(l.home_type);
+  if (wm == null || wm > C.max_walk_min + C.walk_leeway_min) hard.push("too far from Metro");
+  const yard = RX.yard.test(text), porch = RX.porch.test(text);
+  const parking = l.parking_ok ?? null, laundry = l.laundry_ok ?? null;
+  if (C.require_parking && parking === false) hard.push("no parking");
+  if (C.require_laundry && laundry === false) hard.push("no laundry");
+  let s = 50;
+  if (l.price) {
+    if (l.price <= C.ideal_rent) s += 20;
+    else if (l.price <= C.max_rent) s += 20*(C.max_rent-l.price)/Math.max(1,C.max_rent-C.ideal_rent);
+    else s -= 15;
+  }
+  if (wm != null) s += Math.max(-15, 15 - wm);
+  if (anchor != null && anchor <= 12) { s += 5; reasons.push("near Clarendon"); }
+  if (C.prefer_house && l.home_type === "house") s += 5;
+  const pts = v => v === true ? 5 : v === false ? -15 : -5;
+  s += pts(parking) + pts(laundry);
+  if (C.want_yard && yard) { s += 4; reasons.push("yard"); }
+  if (C.want_porch && porch) { s += 3; reasons.push("porch/deck"); }
+  const area = (C.favorite_areas||[]).find(a => text.toLowerCase().includes(a.toLowerCase()));
+  if (area) { s += 4; reasons.push(area); }
+  let availOk = false;
+  if (l.available && C.move_in_target) {
+    const d = (new Date(l.available) - new Date(C.move_in_target))/864e5;
+    if (Math.abs(d) <= C.move_in_window_days) { s += 10; availOk = true; }
+  }
+  return { ...l, station: st && st[0], walk_min: wm, score: Math.round(Math.max(0,Math.min(100,s))),
+           hard, reasons, yard, porch, availOk, parking, laundry };
+}
+
+function bindControls() {
+  for (const k of ["max_rent","ideal_rent","stretch_rent","min_beds","min_baths","max_walk_min","walk_leeway_min","move_in_window_days"]) {
+    const el=$(k); el.value=C[k];
+    const fmt = () => $("o_"+k).textContent = k.includes("rent") ? `${money(C[k])} (${money(C[k]/4)}/pp)` : k.includes("walk") ? `${C[k]} min` : k==="move_in_window_days" ? `${C[k]} days` : C[k];
+    fmt(); el.oninput = () => { C[k]=+el.value; fmt(); render(); };
+  }
+  for (const k of ["prefer_house","require_parking","require_laundry","want_yard","want_porch"]) {
+    $(k).checked = !!C[k]; $(k).onchange = () => { C[k]=$(k).checked; render(); };
+  }
+  document.querySelectorAll("[data-type]").forEach(el => {
+    el.checked = C.home_types.includes(el.dataset.type);
+    el.onchange = () => { C.home_types = [...document.querySelectorAll("[data-type]:checked")].map(e=>e.dataset.type); render(); };
+  });
+  $("lines").innerHTML = Object.keys(LINE_COLORS).map(x => `<label class="tog"><input type="checkbox" data-line="${x}" ${C.lines.includes(x)?"checked":""}><span style="color:${LINE_COLORS[x]}">●</span> ${x[0].toUpperCase()+x.slice(1)}</label>`).join("");
+  document.querySelectorAll("[data-line]").forEach(el => el.onchange = () => { C.lines=[...document.querySelectorAll("[data-line]:checked")].map(e=>e.dataset.line); render(); });
+  $("move_in_target").value = C.move_in_target; $("move_in_target").onchange = e => { C.move_in_target = e.target.value; render(); };
+  for (const k of ["show_all","show_gone","sort"]) $(k).onchange = render;
+  $("reset").onclick = () => { C = structuredClone(C0); localStorage.removeItem("criteria"); bindControls(); render(); };
+  $("save").onclick = save;
+}
+
+async function save() {
+  const json = JSON.stringify(C, null, 2) + "\n";
+  try { await navigator.clipboard.writeText(json); } catch {}
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const repo = m ? `${m[1]}/${location.pathname.split("/")[1]}` : null;
+  if (repo) window.open(`https://github.com/${repo}/edit/main/docs/criteria.json`, "_blank");
+  $("savenote").textContent = repo ? "Settings copied. In the GitHub tab: select all, paste, and Commit changes." : "Settings copied to clipboard. Paste them into criteria.json and commit.";
+}
+
+function render() {
+  localStorage.setItem("criteria", JSON.stringify(C));
+  const showAll=$("show_all").checked, showGone=$("show_gone").checked;
+  let rows = Object.values(DB.listings).map(evaluate).filter(l => (showGone || l.active !== false) && (showAll || !l.hard.length));
+  const sort=$("sort").value;
+  rows.sort((a,b) => sort==="price" ? a.price-b.price : sort==="walk" ? (a.walk_min??99)-(b.walk_min??99) : sort==="new" ? (b.first_seen||"").localeCompare(a.first_seen||"") : (a.hard.length-b.hard.length) || b.score-a.score);
+  const matches = rows.filter(l=>!l.hard.length).length;
+  $("summary").textContent = `${matches} matching home${matches===1?"":"s"}` + (showAll ? ` · ${rows.length-matches} others shown dimmed` : "") + ` · ${Object.keys(DB.listings).length} homes tracked`;
+  const recent = Date.now() - 3*864e5;
+  $("cards").innerHTML = rows.map(l => {
+    const cls = l.score>=75?"":l.score>=55?"mid":"low";
+    const chip = (ok, label) => `<span class="chip ${ok===true?"ok":ok===false?"no":"q"}">${label}${ok===true?" ✓":ok===false?" ✗":" ?"}</span>`;
+    const isNew = l.first_seen && new Date(l.first_seen) > recent;
+    return `<div class="card ${l.hard.length?"dim":""}">
+      ${l.photo?`<img loading="lazy" src="${l.photo}" alt="">`:""}
+      <div class="body">
+        <div class="top"><span class="price">${money(l.price)} <span class="pp">${money(l.price/4)}/person</span></span><span class="score ${cls}" title="Match score">${l.score}</span></div>
+        <div class="addr"><a href="${l.url}" target="_blank" rel="noopener">${(l.address||l.title||"").replace(/, Arlington, VA \d+/,"")}</a>${isNew?'<span class="new">NEW</span>':""}</div>
+        <div class="facts">${l.beds} bd · ${l.baths} ba${l.sqft?` · ${l.sqft.toLocaleString()} sqft`:""} · ${l.home_type||"?"} · ${l.walk_min!=null?`~${Math.round(l.walk_min)} min to ${l.station}`:"location unknown"}</div>
+        <div class="chips">${chip(l.parking,"parking")}${chip(l.laundry,"laundry")}${l.yard?'<span class="chip ok">yard</span>':""}${l.porch?'<span class="chip ok">porch/deck</span>':""}${l.available?`<span class="chip ${l.availOk?"ok":""}">avail ${new Date(l.available+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span>`:""}${l.reasons.filter(r=>!["yard","porch/deck"].includes(r)).map(r=>`<span class="chip">${r}</span>`).join("")}</div>
+        ${l.hard.length?`<div class="facts" style="color:var(--bad)">${l.hard.join(" · ")}</div>`:""}
+        <div class="facts">${l.source}${l.active===false?" · no longer listed":""}</div>
+      </div></div>`;
+  }).join("");
+  drawMap(rows);
+}
+
+function drawMap(rows) {
+  if (typeof L === "undefined") { $("map").style.display = "none"; return; }
+  if (!map) {
+    map = L.map("map").setView([C.anchor.lat, C.anchor.lon], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:"© OpenStreetMap"}).addTo(map);
+    for (const [n,[la,lo,lines]] of Object.entries(STATIONS))
+      L.circleMarker([la,lo],{radius:6,color:"#111",weight:2,fillColor:LINE_COLORS[lines[0]],fillOpacity:1}).bindTooltip("Ⓜ "+n).addTo(map);
+  }
+  if (layer) layer.remove();
+  layer = L.layerGroup(rows.filter(l=>l.lat).map(l => L.circleMarker([l.lat,l.lon],{radius:8,weight:1,color:"#fff",
+      fillColor: l.hard.length?"#9ca3af":l.score>=75?"#0f766e":"#ca8a04", fillOpacity:.9})
+    .bindPopup(`<b>${money(l.price)}</b> · ${l.beds}bd/${l.baths}ba<br><a href="${l.url}" target="_blank">${l.address||l.title}</a><br>~${Math.round(l.walk_min)} min to ${l.station}`))).addTo(map);
+}
+
+(async () => {
+  const bust = "?t=" + Date.now();
+  [C0, DB] = await Promise.all([fetch("criteria.json"+bust).then(r=>r.json()), fetch("listings.json"+bust).then(r=>r.json())]);
+  C = Object.assign(structuredClone(C0), JSON.parse(localStorage.getItem("criteria") || "{}"));
+  $("meta").textContent = `Updated ${new Date(DB.updated).toLocaleString()} · ` + Object.entries(DB.status||{}).map(([k,v])=>`${k}: ${v}`).join(" · ");
+  bindControls(); render();
+})();
+</script>
+</body>
+</html>

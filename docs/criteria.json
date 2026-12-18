@@ -1,0 +1,21 @@
+{
+  "anchor": {"name": "Clarendon Metro", "lat": 38.8867, "lon": -77.0954},
+  "min_beds": 4,
+  "min_baths": 2,
+  "max_rent": 6000,
+  "ideal_rent": 4800,
+  "stretch_rent": 6600,
+  "max_walk_min": 15,
+  "walk_leeway_min": 5,
+  "home_types": ["house", "townhouse"],
+  "prefer_house": true,
+  "require_parking": true,
+  "require_laundry": true,
+  "want_yard": true,
+  "want_porch": true,
+  "move_in_target": "2027-03-01",
+  "move_in_window_days": 21,
+  "favorite_areas": ["Lyon Park", "Lyon Village", "Clarendon", "Ashton Heights", "Courthouse"],
+  "lines": ["orange", "silver"],
+  "search_box": {"north": 38.91, "south": 38.855, "east": -77.06, "west": -77.16}
+}
