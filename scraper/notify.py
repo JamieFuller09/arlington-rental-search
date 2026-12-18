@@ -2,6 +2,8 @@ import os
 
 from curl_cffi import requests
 
+EVERYONE = {"parse": ["everyone"]}  # new-home alerts ping @everyone so phones get notified
+
 
 def _line(l):
     bits = [f"**${int(l['price']):,}** (${int(l['price']) // 4:,}/person)", f"{l.get('beds')}bd/{l.get('baths')}ba"]
@@ -31,8 +33,9 @@ def discord(new, site_url=None):
                            "url": l["url"], "description": f"{head}\n{flags}\n_{l['source']}_",
                            "color": 0x2ecc71 if l["score"] >= 75 else 0xf1c40f,
                            **({"thumbnail": {"url": l["photo"]}} if l.get("photo") else {})})
-        content = f"🏠 {len(new)} new matching home(s)" + (f" · [all listings]({site_url})" if site_url else "") if i == 0 else None
-        requests.post(hook, json={"content": content, "embeds": embeds}, timeout=30).raise_for_status()
+        content = f"@everyone 🏠 {len(new)} new matching home(s)" + (f" · [all listings]({site_url})" if site_url else "") if i == 0 else None
+        requests.post(hook, json={"content": content, "embeds": embeds, "allowed_mentions": EVERYONE},
+                      timeout=30).raise_for_status()
 
 
 def daily_summary(todays, status, site_url=None):
@@ -46,10 +49,12 @@ def daily_summary(todays, status, site_url=None):
         lines = [f"• ${int(l['price']):,} · {l.get('beds')}bd/{l.get('baths')}ba · {l.get('address') or l.get('title')} — <{l['url']}>"
                  for l in todays[:10]]
         more = f"\n…and {len(todays) - 10} more" if len(todays) > 10 else ""
-        msg = f"🌙 End of day: {len(todays)} new matching home(s) today\n" + "\n".join(lines) + more
+        msg = f"@everyone 🌙 End of day: {len(todays)} new matching home(s) today\n" + "\n".join(lines) + more
     if site_url:
         msg += f"\nAll matches: {site_url}"
-    requests.post(hook, json={"content": msg[:1990]}, timeout=30).raise_for_status()
+    # ping only when there is something new; the quiet "no new listings" check-in doesn't ping
+    mentions = EVERYONE if todays else {"parse": []}
+    requests.post(hook, json={"content": msg[:1990], "allowed_mentions": mentions}, timeout=30).raise_for_status()
 
 
 def heartbeat(status, site_url=None):
