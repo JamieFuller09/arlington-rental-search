@@ -85,6 +85,10 @@ def main():
     for l in known.values():
         l["match"], _ = evaluate(l, c)
         l["active"] = l.get("last_seen") == now or l["source"] not in [k for k, v in status.items() if v.startswith("ok")]
+    # homes that start matching because the criteria changed get alerted once too
+    queued = {l["id"] for l in new_matches}
+    new_matches += [l for l in known.values()
+                    if l["match"] and l["active"] is not False and not l.get("alerted") and l["id"] not in queued]
 
     db.update({"updated": now, "status": status, "listings": known})
     db_path.write_text(json.dumps(db, indent=1, default=str))
