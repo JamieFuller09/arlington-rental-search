@@ -86,6 +86,12 @@ def main():
     if new_matches and "--no-alert" not in sys.argv and not first_run:
         new_matches.sort(key=lambda l: -l["score"])
         notify.discord(new_matches, os.environ.get("SITE_URL"))
+    elif ("--no-alert" not in sys.argv and
+          ("--heartbeat" in sys.argv or os.environ.get("HEARTBEAT", "").lower() in ("1", "true", "always"))):
+        try:
+            notify.heartbeat(status, os.environ.get("SITE_URL"))
+        except Exception as e:
+            print(f"heartbeat failed: {e.__class__.__name__}: {e}")
     for l in new_matches:
         known[l["id"]]["alerted"] = True
     db["initialized"] = True

@@ -33,3 +33,18 @@ def discord(new, site_url=None):
                            **({"thumbnail": {"url": l["photo"]}} if l.get("photo") else {})})
         content = f"🏠 {len(new)} new matching home(s)" + (f" · [all listings]({site_url})" if site_url else "") if i == 0 else None
         requests.post(hook, json={"content": content, "embeds": embeds}, timeout=30).raise_for_status()
+
+
+def heartbeat(status, site_url=None):
+    """Post a short 'scan ran, nothing new' message."""
+    hook = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not hook:
+        return
+    from datetime import datetime
+    now = datetime.now()
+    when = f"{now:%a %b} {now.day}, {now.hour % 12 or 12}:{now:%M %p}"  # portable (no %-d on Windows)
+    src = ", ".join(f"{k} {v}" for k, v in status.items())
+    msg = f"🔎 Scan done {when}: no new listings. ({src})"
+    if site_url:
+        msg += f"\nAll matches: {site_url}"
+    requests.post(hook, json={"content": msg}, timeout=30).raise_for_status()
