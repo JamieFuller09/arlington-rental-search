@@ -4,7 +4,7 @@ from curl_cffi import requests
 
 
 def _line(l):
-    bits = [f"**${l['price']:,}** (${l['price'] // 4:,}/person)", f"{l.get('beds')}bd/{l.get('baths')}ba"]
+    bits = [f"**${int(l['price']):,}** (${int(l['price']) // 4:,}/person)", f"{l.get('beds')}bd/{l.get('baths')}ba"]
     if l.get("walk_min") is not None:
         bits.append(f"~{round(l['walk_min'])} min to {l['station']}")
     flags = []
@@ -43,7 +43,7 @@ def daily_summary(todays, status, site_url=None):
     if not todays:
         msg = "🌙 End of day: no new listings today."
     else:
-        lines = [f"• ${l['price']:,} · {l.get('beds')}bd/{l.get('baths')}ba · {l.get('address') or l.get('title')} — <{l['url']}>"
+        lines = [f"• ${int(l['price']):,} · {l.get('beds')}bd/{l.get('baths')}ba · {l.get('address') or l.get('title')} — <{l['url']}>"
                  for l in todays[:10]]
         more = f"\n…and {len(todays) - 10} more" if len(todays) > 10 else ""
         msg = f"🌙 End of day: {len(todays)} new matching home(s) today\n" + "\n".join(lines) + more

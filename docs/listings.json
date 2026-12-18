@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T18:19+00:00",
+ "updated": "2026-12-18T18:26+00:00",
  "status": {
-  "zillow": "ok (28)",
+  "zillow": "ok (35)",
   "craigslist": "ok (4)"
  },
  "initialized": true,
@@ -32,10 +32,7 @@
     "over stretch budget",
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -70,13 +67,15 @@
    "has_yard": false,
    "has_porch": true,
    "score": 66,
-   "hard_fail": [],
+   "hard_fail": [
+    "over stretch budget"
+   ],
    "notes": [],
    "reasons": [
     "near Clarendon",
     "porch/deck"
    ],
-   "match": true,
+   "match": false,
    "parking_ok": true,
    "laundry_ok": true
   },
@@ -93,7 +92,7 @@
    "home_type": "house",
    "sqft": 2356,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -105,10 +104,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -127,7 +123,7 @@
    "home_type": "house",
    "sqft": 1519,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -139,10 +135,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -161,7 +154,7 @@
    "home_type": "house",
    "sqft": 1404,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2027-02-01",
@@ -200,7 +193,7 @@
    "home_type": "house",
    "sqft": 2500,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -212,10 +205,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -234,7 +224,7 @@
    "home_type": "house",
    "sqft": 2600,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -246,10 +236,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -268,7 +255,7 @@
    "home_type": "house",
    "sqft": 2952,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -280,10 +267,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -312,12 +296,10 @@
    "has_porch": false,
    "score": 20,
    "hard_fail": [
+    "over stretch budget",
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -336,7 +318,7 @@
    "home_type": "house",
    "sqft": 1008,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -384,10 +366,7 @@
    "hard_fail": [
     "over stretch budget"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -418,10 +397,7 @@
    "hard_fail": [
     "over stretch budget"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -440,7 +416,7 @@
    "home_type": "house",
    "sqft": 2556,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -452,10 +428,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -474,7 +447,7 @@
    "home_type": "townhouse",
    "sqft": 2044,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Rosslyn",
@@ -486,10 +459,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -508,7 +478,7 @@
    "home_type": "townhouse",
    "sqft": 2508,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -520,10 +490,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -557,12 +524,14 @@
    "has_yard": false,
    "has_porch": true,
    "score": 52,
-   "hard_fail": [],
+   "hard_fail": [
+    "over stretch budget"
+   ],
    "notes": [],
    "reasons": [
     "porch/deck"
    ],
-   "match": true,
+   "match": false,
    "parking_ok": true,
    "laundry_ok": true
   },
@@ -579,7 +548,7 @@
    "home_type": "house",
    "sqft": 1650,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-11-24",
@@ -614,7 +583,7 @@
    "home_type": "house",
    "sqft": 2035,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-12-04",
@@ -654,7 +623,7 @@
    "home_type": "house",
    "sqft": 2310,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-12-04",
@@ -692,7 +661,7 @@
    "home_type": "house",
    "sqft": 1008,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Ballston",
@@ -704,10 +673,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -736,12 +702,10 @@
    "has_porch": false,
    "score": 15,
    "hard_fail": [
+    "over stretch budget",
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -760,7 +724,7 @@
    "home_type": "house",
    "sqft": 3308,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -772,10 +736,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -794,7 +755,7 @@
    "home_type": "house",
    "sqft": 1768.0,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2027-02-14",
@@ -804,20 +765,19 @@
    "laundry": "Washer/dryer in unit",
    "outdoor": "Porch",
    "description": "Renovated brick Colonial",
-   "station": "Court House",
-   "walk_min": 53.6,
+   "station": "Pentagon City",
+   "walk_min": 16.3,
    "walk_to_anchor_min": 54.5,
    "has_yard": false,
    "has_porch": true,
-   "score": 83,
-   "hard_fail": [
-    "too far from Metro"
-   ],
+   "score": 97,
+   "hard_fail": [],
    "notes": [],
    "reasons": [
-    "porch/deck"
+    "porch/deck",
+    "available Feb 14"
    ],
-   "match": false,
+   "match": true,
    "parking_ok": true,
    "laundry_ok": true,
    "photo": "https://photos.zillowstatic.com/fp/5ed2d2b091b52861f20764b394ca582b-p_e.jpg",
@@ -850,10 +810,7 @@
     "over stretch budget",
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -872,7 +829,7 @@
    "home_type": "house",
    "sqft": 1972,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -880,18 +837,16 @@
    "has_laundry": true,
    "laundry": "In unit",
    "description": "Renovated, off Columbia Pike",
-   "station": "Court House",
-   "walk_min": 51.5,
+   "station": "Pentagon City",
+   "walk_min": 16.3,
    "walk_to_anchor_min": 52.8,
    "has_yard": false,
    "has_porch": false,
-   "score": 70,
-   "hard_fail": [
-    "too far from Metro"
-   ],
+   "score": 84,
+   "hard_fail": [],
    "notes": [],
    "reasons": [],
-   "match": false,
+   "match": true,
    "parking_ok": true,
    "laundry_ok": true
   },
@@ -908,7 +863,7 @@
    "home_type": "house",
    "sqft": 1637,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -920,10 +875,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -942,7 +894,7 @@
    "home_type": "house",
    "sqft": 1318,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "Ballston",
@@ -954,10 +906,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -976,7 +925,7 @@
    "home_type": "house",
    "sqft": 1696,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-11-20",
@@ -991,15 +940,13 @@
    "has_yard": false,
    "has_porch": false,
    "score": 81,
-   "hard_fail": [
-    "no parking"
-   ],
+   "hard_fail": [],
    "notes": [],
    "reasons": [
     "near Clarendon",
     "Clarendon"
    ],
-   "match": false,
+   "match": true,
    "parking_ok": false,
    "laundry_ok": true
   },
@@ -1016,7 +963,7 @@
    "home_type": "townhouse",
    "sqft": 2472,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -1028,10 +975,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -1050,7 +994,7 @@
    "home_type": "house",
    "sqft": 2220,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -1087,11 +1031,11 @@
    "home_type": "house",
    "sqft": 1960,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "alerted": true,
    "active": true,
-   "station": "Virginia Square",
-   "walk_min": 45.7,
+   "station": "Pentagon City",
+   "walk_min": 41.0,
    "walk_to_anchor_min": 48.8,
    "has_yard": false,
    "has_porch": false,
@@ -1099,10 +1043,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed",
-    "laundry not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "parking_ok": null,
@@ -1130,7 +1071,7 @@
    "lease": "1 Year",
    "available": "2026-12-13",
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "has_yard": false,
    "has_porch": false,
    "parking_ok": null,
@@ -1139,9 +1080,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "active": true
@@ -1164,7 +1103,7 @@
    "has_laundry": true,
    "available": "2026-12-18",
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "station": "East Falls Church",
    "walk_min": 28.6,
    "walk_to_anchor_min": 58.9,
@@ -1176,9 +1115,7 @@
    "hard_fail": [
     "too far from Metro"
    ],
-   "notes": [
-    "parking not confirmed"
-   ],
+   "notes": [],
    "reasons": [],
    "match": false,
    "active": true
@@ -1201,7 +1138,7 @@
    "has_parking": true,
    "has_laundry": true,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "station": "Rosslyn",
    "walk_min": 31.9,
    "walk_to_anchor_min": 48.6,
@@ -1239,7 +1176,7 @@
    "has_parking": true,
    "has_laundry": true,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "station": "Virginia Square",
    "walk_min": 40.1,
    "walk_to_anchor_min": 44.2,
@@ -1277,7 +1214,7 @@
    "has_laundry": true,
    "available": "2026-12-18",
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-18T18:19+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
    "station": "East Falls Church",
    "walk_min": 10.6,
    "walk_to_anchor_min": 76.4,
@@ -1294,6 +1231,465 @@
    "match": true,
    "active": true,
    "alerted": true
+  },
+  "zillow:2088952094": {
+   "id": "zillow:2088952094",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/2542-S-Walter-Reed-Dr-UNIT-A-Arlington-VA-22206/2088952094_zpid/",
+   "address": "2542 S Walter Reed Dr Unit A, Arlington, VA 22206",
+   "price": 4000.0,
+   "beds": 4,
+   "baths": 4.0,
+   "lat": 38.845814,
+   "lon": -77.09981,
+   "home_type": "townhouse",
+   "sqft": 1424.0,
+   "photo": "https://photos.zillowstatic.com/fp/7ad0e9d0f35fe7977d0f761eed47beae-p_e.jpg",
+   "days_listed": 38,
+   "parking": "Off Street",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "Patio",
+   "description": "Charming Park-Front 4-BR Townhome in Arlington\n\n2542 S. Walter Reed Drive, Unit A, Arlington, Virginia, 22206\n4 Beds | 3.5 Baths | 3 Finished Levels | End Unit | Prime Shirlington Proximity\n\nCharming design, open living space and an enviable park-front setting, this beautiful brick end-unit townhome is surrounded by nature and offers elevated Arlington living. Positioned directly alongside serene green views and idyllic walking and biking trails, this property delivers an unmatched sense of natural beauty and privacy while situated just moments from the vibrant heart of Shirlington Village. \n\nLight-Filled Main Level: Designed for effortless entertaining and relaxed daily living, the main floor featured rich hardwood flooring, custom plantation shutters, and a cozy wood-burning fireplace. The sunny kitchen opens into an eat-in area, the family room and flows out to a private, landscaped, fully fenced courtyard patio. \n\nSerene Upper Level: Upstairs, spacious accommodations include a generous primary suite, and two bedrooms and a newly renovated full bathroom with modern, premium finishes (updated in 2026). \n\nVersatile Lower-Level Living: The expansive lower level features brand new wood floors (installed in 2026), a full-bath, a spacious recreation room, a newly crafted 4th bedroom that is abundant, and ample storage. \n\nExclusive Community Amenities: \n\nResort-style Amenities: Enjoy access to Windgate of Arlington's private swimming pool, tennis and pickle ball courts and reserved parking.\n\nCONVENIENCES + ENTERTAINMENT:\nPerfectly positioned for direct access to I-395 + HOV, ART transit, Amazon HQ2, Pentagon Row, downtown Washington DC and an easy stroll to the W&OD Trail, and Shirlington Village with boutique retail, dining, nightlife, the library, grocery and other conveniences. Notable restaurants include: Stellina Pizzeria, The Carlyle, Best Buns, Chiko, Stellina Pizzeria, Copperwood Tavern, Astro Beer Hall, Moby Dick's House of Kabob, Guapo's, Mason's Famous Lobster Roll's, and more. Enjoy easy access to a local farmers market on Sunday's at Fairlington Farmer's Market. \n\nYou're just minutes from Harris Teeter, Whole Foods, Target, Giant, The Fresh Market and World Market. For gyms and fitness centers nearby, LA Fitness, F45 and CrossFit Adaptation are each around the corner.\n\n- Minimum 12 Month Lease\n- No Pets\n- Off-Street Parking \n- Renter responsible for all utilities",
+   "lease": "1 Year",
+   "available": "2026-12-01",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 64.4,
+   "walk_to_anchor_min": 74.1,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 72,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:12108201": {
+   "id": "zillow:12108201",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/2611-S-Veitch-St-Arlington-VA-22206/12108201_zpid/",
+   "address": "2611 S Veitch St, Arlington, VA 22206",
+   "price": 5807.0,
+   "beds": 12,
+   "baths": 3.0,
+   "lat": 38.84714,
+   "lon": -77.075165,
+   "home_type": "house",
+   "sqft": null,
+   "photo": "https://photos.zillowstatic.com/fp/2ec91cd1759f8b2dbdb38bc80516285d-p_e.jpg",
+   "days_listed": 51,
+   "parking": "Covered",
+   "laundry": "",
+   "outdoor": "Covered, Patio",
+   "description": "The advertised rate of $6,112/month is the lowest available price, based on a 30 day(s) stay with a move-in date of January 24, 2027.\n\nRates vary depending on the duration of stay, season, and other parameters. For exact pricing and additional pricing components, please visit our website and enter your desired move-in and move-out dates. The rate is applicable when billed upfront; it can be higher if billed in multiple payments.\nFeel at home in this spacious 4-bedroom house in Arlington, perfect for groups and families. This comfortable home offers plenty of space to relax, work, and unwind.\nThis home is designed for comfort and group-friendly stays, featuring a game room for entertainment and downtime, and multiple sleeper sofas for flexible sleeping arrangements. The fully equipped kitchen is ready for group meals, quick breakfasts, or late-night snacks, with plenty of space to gather, cook, and connect. Traveling with little ones? This home includes a crib and a spacious layout perfect for families and extended stays.\nThis is a pet-friendly home, with a $99 per stay pet fee. A crib is available for families traveling with little ones.\nLocated in a great Arlington neighborhood, this home offers easy access to Washington, DC (just minutes away), The Pentagon, the National Mall and monuments, and Reagan National Airport. It's also close to restaurants, shops, and local attractions, making it perfect for tourists, corporate stays, contractors, and traveling professionals.\nNo smoking inside the home; smoking is permitted outdoors only, and all cigarette butts must be properly disposed of. No parties or events at any time, as this is a quiet residential property.\nFast, reliable WiFi makes it easy to work remotely, stream, or stay connected during your stay. The home also features a work-friendly setup.\nBy submitting this inquiry, you agree to receive updates and marketing communications from Blueground about this and similar listings. You can unsubscribe anytime.",
+   "lease": "1 Month",
+   "available": "2027-01-18",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 36.0,
+   "walk_to_anchor_min": 76.9,
+   "has_yard": false,
+   "has_porch": true,
+   "parking_ok": null,
+   "laundry_ok": null,
+   "score": 36,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:12095837": {
+   "id": "zillow:12095837",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/5130-11th-St-S-Arlington-VA-22204/12095837_zpid/",
+   "address": "5130 11th St S, Arlington, VA 22204",
+   "price": 4850.0,
+   "beds": 5,
+   "baths": 4.0,
+   "lat": 38.851707,
+   "lon": -77.11209,
+   "home_type": "house",
+   "sqft": 2250.0,
+   "photo": "https://photos.zillowstatic.com/fp/b3dca4c49fa88f23638eb7c499d6280b-p_e.jpg",
+   "days_listed": 2,
+   "parking": "Driveway, Off Street",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "Patio",
+   "description": "This bright and airy 5 bedroom and 4 bath is ready for a new family. Separate Dining room, breakfast room, living room and sun room/play room, along with a full bath are all on the 1st floor! The spacious Master bedroom features a beautiful master bath with a sunken tub. Hardwood floors run throughout the upper living areas. Fully finished newly tiled basement with an au-pair suite & an additional room for an office or bedroom, for a total of 5 bedrooms. One of the largest lots in Columbia Forest. Air conditioning in each room. Unfurnished.\n\nTenant is responsible for all utilities, including electricity, gas, water, and internet services, as well as routine lawn care and landscaping, including mowing the front and backyard during the growing season.\n\nTenant is expected to maintain the property in a clean, well-kept condition and is responsible for damage caused by negligence or misuse. The landlord remains responsible for necessary repairs resulting from normal wear and tear.\n\nThe property is fully fenced and gated, offering additional privacy.",
+   "lease": "1 Year",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Ballston",
+   "walk_min": 54.9,
+   "walk_to_anchor_min": 67.4,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 76,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:51697382": {
+   "id": "zillow:51697382",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/1931-S-Kenmore-St-Arlington-VA-22204/51697382_zpid/",
+   "address": "1931 S Kenmore St, Arlington, VA 22204",
+   "price": 4250.0,
+   "beds": 6,
+   "baths": 2.0,
+   "lat": 38.852463,
+   "lon": -77.087006,
+   "home_type": "house",
+   "sqft": 2000.0,
+   "photo": "https://maps.googleapis.com/maps/api/staticmap?mobile=false&sensor=true&maptype=satellite&size=575x242&zoom=17&center=38.85246276855469,-77.08700561523438&key=AIzaSyBWYJWCA8FNMQvSe_k3LKfDGJaEgdKwsco&signature=lDw47Lv1CjHfiP6BSHfUz05MG68=",
+   "days_listed": 7,
+   "parking": "Attached, Garage",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "Welcome to a beautifully 4BR/2BA designed three-level townhouse offering plenty of space for families, friends, business travelers, and groups. With comfortable bedrooms, multiple gathering areas, a fully equipped kitchen, and a quiet residential setting, this home is designed to make your stay relaxing, convenient, and comfortable.\n\nWhether you're visiting Washington, DC, traveling for work, or simply enjoying time together, you'll have plenty of room to unwind and feel at home.",
+   "lease": "1 Year",
+   "available": "2026-12-11",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 42.9,
+   "walk_to_anchor_min": 63.0,
+   "has_yard": false,
+   "has_porch": false,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 70,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [],
+   "match": false,
+   "active": true
+  },
+  "zillow:12101830": {
+   "id": "zillow:12101830",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/3429-22nd-St-S-Arlington-VA-22204/12101830_zpid/",
+   "address": "3429 22nd St S, Arlington, VA 22204",
+   "price": 5500.0,
+   "beds": 5,
+   "baths": 3.0,
+   "lat": 38.84995,
+   "lon": -77.08613,
+   "home_type": "house",
+   "sqft": 3000.0,
+   "photo": "https://photos.zillowstatic.com/fp/4ef0f8edfda04e5dd4f1fef7a30ff073-p_e.jpg",
+   "days_listed": 8,
+   "parking": "Off Street",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "Patio",
+   "description": "Expansive living spaces and abundant natural light define this three-story single-family home, offering over 3,000 square feet in a prime Arlington location. The main floor features a large open living and dining area with hardwood floors, two additional carpeted rooms ideal for family rooms or offices, and a kitchen equipped with brand new stainless steel appliances, French doors to the backyard, and a second refrigerator, full bathroom, and laundry room. Upstairs, four bedrooms and two full bathrooms include an en-suite option, while the finished attic provides a HUGE fifth bedroom with a large closet. Tons of windows throughout for amazing natural light! Home has two HVAC systems. Outdoor amenities include a long driveway, a fenced backyard area, and a generous patio perfect for entertaining. The home is situated near Shirlington, providing easy access to a variety of shops, restaurants, grocery stores, and everyday conveniences. Commuters will appreciate proximity to MetroBus, I-395, public transportation and major routes, making travel around Arlington and into D.C. straightforward.\n\nAvailable immediately. Looking for minimum 12-month lease. No smoking. Pets are considered on case-to-case basis.",
+   "lease": "1 Year",
+   "available": "2026-12-09",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 44.0,
+   "walk_to_anchor_min": 67.7,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 65,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:12101922": {
+   "id": "zillow:12101922",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/1946-S-Lowell-St-Arlington-VA-22204/12101922_zpid/",
+   "address": "1946 S Lowell St, Arlington, VA 22204",
+   "price": 5500.0,
+   "beds": 4,
+   "baths": 3.0,
+   "lat": 38.8518,
+   "lon": -77.08818,
+   "home_type": "house",
+   "sqft": 2100.0,
+   "photo": "https://photos.zillowstatic.com/fp/740abb235e07635520425eeffba96cd4-p_e.jpg",
+   "days_listed": 44,
+   "parking": "Off Street",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "MOSTLY FURNISHED 4 Bedroom, 3 Full Bathroom Single Family House in Arlington - $5500\n- Rent is $5500/mo with a 6 month lease / Can do shorter-term month-to-month Rental as well\n- Basement apartment IS included in this rental / Sublease arrangements are allowed so tenant can rent the basement to offset their rent if they decide they don't need the space.\n- Available Immediately\n\nThe inside of the house was renovated over the last 10 years. It includes:\n* 4 Bedrooms \n* 3 Full Bathrooms \n* 2nd floor bathroom includes heated floors, timer vent, and custom built-in shelving \n* 1st floor bathroom is done fully custom to a Mediterranean theme, including detailed archways into bathroom and shower, arched wall niches, owner-handmade vanity, double shower heads, shower bench, unique lights from Egypt, and heated floors\n* Master Bedroom includes custom closet with Elfa shelving, custom vanity with built-in wall lights, recess shelving, and built-in storage window seat\n* Kitchen with granite countertops, all stainless steel appliances, and large ceiling height cabinets\n* Laundry room with washer/dryer and plenty of storage space\n* Wide Front porch\n* Outdoor Shed\n* Back yard with huge vacant lot next door\n* Driveway to fit 2-3 cars and ample street parking in front of house\n* Great neighborhood with lovely neighbors\n* Great layout with lots of windows and plenty of natural sunlight. Has a warm cozy feel with a lot of charm and character. \n* BASEMENT (~700sqft) is set up as a fully separate apartment unit. Has a bedroom, closet, full bathroom, half kitchen that includes a fridge, full size oven, toaster oven, microwave, and sink. It also includes a washer/dryer (in addition to the set 1 floor up). There is a separate entrance on the side of the house and door that closes it off from the main house.\n\nNote: As part of the \"old house charm\", the 2nd floor (which has all 3 bedrooms and 1 full bathroom) has low ceilings (~6.5') as it was designed this way when built in 1919!\n\nFURNITURE PROVIDED:\nThere has been some changed furniture pieces to what is shown in the photos. Video or in person tour requests can be scheduled upon request. Most furniture items can be removed upon request.\n\nLOCATION:\n * South Arlington near Glebe and Walter Reed and less than 10 min from the Pentagon. \n* Easy access to Metro: 1 block walk to Metro Buses and ART Buses (Arlington County) to Ballston Metro and Pentagon Metro Stations.\n* Minutes from Shirlington Village & Columbia Pike. (~10-15 min walk)\n* Nearby Restaurants/Entertainment: Pupatella Pizza (2-3 blocks walk), Army Navy Country Club (~4 blocks), Arlington Cinema Drafthouse, Lost Dog Cafe, Rebellion, Bus Boys & Poets, Carlyle Grand, Cheesetique, AMC Shirlington Movie Theater, Thai Shirlington, Chipotle, Bangkok 54, Ledo's, and lots more!\n * Nearby Grocery Stores: MOMS (My Organic Market), Giant, Whole Foods, and Harris Teeter\n * Easy access to Route 50 (Arlington Boulevard), I-395, Glebe Road, and Route 1\n\nTenant responsible for utilities (can include if preferred)",
+   "lease": "1 Month",
+   "available": "2026-12-05",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 44.9,
+   "walk_to_anchor_min": 63.9,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 65,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:12101883": {
+   "id": "zillow:12101883",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/2101-S-Monroe-St-Arlington-VA-22204/12101883_zpid/",
+   "address": "2101 S Monroe St, Arlington, VA 22204",
+   "price": 6000.0,
+   "beds": 5,
+   "baths": 6.0,
+   "lat": 38.85052,
+   "lon": -77.08967,
+   "home_type": "house",
+   "sqft": 3275.0,
+   "photo": "https://photos.zillowstatic.com/fp/8acfb068a5347b821c69b97c6f30705c-p_e.jpg",
+   "days_listed": 12,
+   "parking": "Driveway, Open",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "**LOCATION, LOCATION, LOCATION! \n LUXURY RENTAL \n BUILT IN 2023 \n AVAILABLE FEBRUARY 1, 2027\n Experience modern luxury living in the desirable Douglas Park neighborhood of Arlington. This beautifully designed four-level semi-townhome features 5 bedrooms and 6 bathrooms, offering an exceptional blend of contemporary elegance, comfort, and functionality. The main level boasts an open-concept floor plan with a modern kitchen, spacious living and dining areas, elegant LVP flooring, and access to a private balcony. The second level features a luxurious primary suite with dual walk-in closets and a beautifully appointed primary bathroom, two additional spacious bedrooms, two full bathrooms, and a conveniently located full-size washer and dryer. The rooftop level offers a private bedroom, a full bathroom, and a spectacular rooftop terrace with stunning views, perfect for relaxing and entertaining. The fully finished walkout basement features a spacious recreation room, an additional bedroom, a full bathroom, and a wet bar. Enjoy exceptional outdoor living with a rooftop terrace, balconies, and a fully fenced private backyard. Elegant LVP flooring throughout the main and upper levels adds sophistication and easy maintenance. Exceptional central location, just minutes from National Landing, Crystal City, the Pentagon, Reagan National Airport, Ballston, Rosslyn, Courthouse, Clarendon, and Washington, D.C., with convenient access to Glebe Road, Columbia Pike, and I-395. Don't miss this exceptional opportunity to enjoy luxury living in one of Arlington's most convenient locations! Please note that we require at least 24 hours' advance notice for all showings. Thank you. **Available for move-in on February 1, 2027.**",
+   "lease": "Contact For Details",
+   "available": "2027-02-01",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 47.8,
+   "walk_to_anchor_min": 65.9,
+   "has_yard": true,
+   "has_porch": false,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 58,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "Clarendon"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:2088441239": {
+   "id": "zillow:2088441239",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/2706-24th-Rd-S-Arlington-VA-22206/2088441239_zpid/",
+   "address": "2706 24th Rd S, Arlington, VA 22206",
+   "price": 3500.0,
+   "beds": 4,
+   "baths": 3.0,
+   "lat": 38.84781,
+   "lon": -77.08249,
+   "home_type": "house",
+   "sqft": 2000.0,
+   "photo": "https://photos.zillowstatic.com/fp/c8e2917a402bd86f33cabb1028ff5df9-p_e.jpg",
+   "days_listed": 14,
+   "parking": "Driveway, Open",
+   "has_parking": true,
+   "laundry": "",
+   "outdoor": "",
+   "description": "Beautifully maintained home in the historic Green Valley community, offering three finished levels of comfortable living space. Featuring spacious rooms, beautiful hardwood floors throughout the upper levels, a fully finished walkout basement, and two parking spaces. Enjoy a prime location with convenient access to Washington, D.C., Reagan National Airport, shopping, dining, and public transportation. A wonderful combination of comfort, convenience, and accessibility. Schedule your showing today!",
+   "lease": "Contact For Details",
+   "available": "2026-12-03",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 42.2,
+   "walk_to_anchor_min": 72.6,
+   "has_yard": false,
+   "has_porch": false,
+   "parking_ok": true,
+   "laundry_ok": null,
+   "score": 60,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [],
+   "match": false,
+   "active": true
+  },
+  "zillow:12096138": {
+   "id": "zillow:12096138",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/1432-S-Greenbrier-St-Arlington-VA-22206/12096138_zpid/",
+   "address": "1432 S Greenbrier St, Arlington, VA 22206",
+   "price": 3995.0,
+   "beds": 4,
+   "baths": 3.0,
+   "lat": 38.84504,
+   "lon": -77.11047,
+   "home_type": "house",
+   "sqft": 2498.0,
+   "photo": "https://photos.zillowstatic.com/fp/ff28fe157f47b1ade38cec57a63df52c-p_e.jpg",
+   "days_listed": 114,
+   "parking": "Attached, Driveway, Garage, On Street, Open",
+   "has_parking": true,
+   "laundry": "Dryer In Unit, In Unit, Laundry Room, Lower Level, Washer In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "Discover the charm of this beautifully maintained home nestled in the serene community of Barcroft Forest & Claremont in south Arlington. This delightful residence is completely updated and freshly painted, boasts a generous 2,500 square feet of living space, featuring four spacious bedrooms and two and a half bathrooms, perfect for comfortable living. Step inside to find a warm and inviting atmosphere enhanced by traditional floor plans and elegant wood floors. The heart of the home is the formal dining room, ideal for hosting gatherings, while the upgraded countertops in the kitchen complement the stainless-steel appliances, including a gas range, dishwasher, and refrigerator. Enjoy cozy evenings by the stone fireplace, each adorned with charming mantels, creating a perfect backdrop for relaxation. The fully finished basement offers additional living space with a walkout level, providing easy access to the expansive rear yard that backs to lush trees, ensuring privacy and tranquility. An enclosed patio invites you to enjoy outdoor living year-round, while a convenient shed provides extra storage for your gardening tools or outdoor equipment. This property is not just a home; it's a gateway to a vibrant community. Barcroft Forest is known for its friendly atmosphere and well-maintained sidewalks, making it perfect for evening strolls or morning jogs. The neighborhood is conveniently located less than 10 minutes from Pentagon, Reagan Airport and DC, With nearby transportation options, including bus and metro access, ensuring easy access to the wider area. Enjoy weekends at nearby parks, where you can partake in outdoor activities or simply unwind in nature. With a minimum lease of 12 months and a maximum of 36 months, this property is available starting December 1, 2026. Rent includes trash removal, and the owner covers real estate taxes, making this an attractive option for those seeking a hassle-free living experience. Don't miss the chance to make this charming residence your new home in Barcroft Forest, where comfort meets community. Schedule a viewing today and envision the lifestyle that awaits you!",
+   "lease": "Contact For Details",
+   "available": "2026-12-01",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Ballston",
+   "walk_min": 67.0,
+   "walk_to_anchor_min": 78.2,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 77,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
+  },
+  "zillow:12107113": {
+   "id": "zillow:12107113",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/1114-21st-St-S-Arlington-VA-22202/12107113_zpid/",
+   "address": "1114 21st St S, Arlington, VA 22202",
+   "price": 4600.0,
+   "beds": 4,
+   "baths": 2.0,
+   "lat": 38.854527,
+   "lon": -77.0658,
+   "home_type": "house",
+   "sqft": 1689.0,
+   "photo": "https://photos.zillowstatic.com/fp/04da364febfc51029ba5da87e666ff91-p_e.jpg",
+   "days_listed": 120,
+   "parking": "Attached, Garage",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "Patio",
+   "description": "Arlington, VA - House - $4,600.00 Available October 2026\nRenovated 4 bedroom / 2 bathroom detached Cape Cod in desirable Addison Heights with an attached car garage and charming covered front porch. Spacious living room features a wood-burning fireplace (decorative only). Updated kitchen offers stainless steel appliances, stylish backsplash, abundant cabinetry, and generous counter space. Two bedrooms are conveniently located on the main level, while the upper level features two additional bedrooms, including a spacious primary suite with an ensuite bath, double vanity, and ceiling fan. Lower level includes a large recreation room and laundry area. Enjoy the expansive backyard with patio, perfect for outdoor entertaining. Conveniently located near Pentagon City Metro, shopping, dining, and major commuter routes. Must See! Available 10/09/2026.",
+   "lease": "Contact For Details",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 17.6,
+   "walk_to_anchor_min": 71.5,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 89,
+   "hard_fail": [],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": true,
+   "active": true,
+   "alerted": true
+  },
+  "zillow:12094501": {
+   "id": "zillow:12094501",
+   "source": "Zillow",
+   "url": "https://www.zillow.com/homedetails/1805-S-Nelson-St-Arlington-VA-22204/12094501_zpid/",
+   "address": "1805 S Nelson St, Arlington, VA 22204",
+   "price": 3750.0,
+   "beds": 4,
+   "baths": 2.0,
+   "lat": 38.852894,
+   "lon": -77.09153,
+   "home_type": "house",
+   "sqft": 1501.0,
+   "photo": "https://photos.zillowstatic.com/fp/c1600ad99a70b944b35acab01d8db2e3-p_e.jpg",
+   "days_listed": 97,
+   "parking": "Off Street",
+   "has_parking": true,
+   "laundry": "In Unit",
+   "has_laundry": true,
+   "outdoor": "",
+   "description": "Arlington, VA - Single Family Home - $3,750.00 Available September 2026\nBeautiful detached home in Arlington, VA, offering a comfortable and versatile floor plan with 4 bedrooms and 2 full bathrooms. The main level welcomes you with a spacious living room and a well-appointed eat-in kitchen, providing a great space for everyday living and entertaining. Two bedrooms and a full bathroom are conveniently located on the main level, along with a laundry area for added convenience. The upper level features two additional bedrooms and a second full bathroom. Step outside to enjoy the patio and fully fenced backyard, providing a wonderful private outdoor space for relaxing, dining, gardening, or entertaining. Ideally located near shopping, restaurants, parks, and major commuter routes. Move-in ready! Pets considered on a case-by-case basis.",
+   "lease": "Contact For Details",
+   "first_seen": "2026-12-18T18:26+00:00",
+   "last_seen": "2026-12-18T18:26+00:00",
+   "station": "Pentagon City",
+   "walk_min": 48.4,
+   "walk_to_anchor_min": 61.3,
+   "has_yard": true,
+   "has_porch": true,
+   "parking_ok": true,
+   "laundry_ok": true,
+   "score": 77,
+   "hard_fail": [
+    "too far from Metro"
+   ],
+   "notes": [],
+   "reasons": [
+    "yard",
+    "porch/deck"
+   ],
+   "match": false,
+   "active": true
   }
  }
 }

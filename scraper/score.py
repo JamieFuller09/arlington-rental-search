@@ -90,7 +90,7 @@ def evaluate(l, c):
             target = date.fromisoformat(c["move_in_target"])
             if abs((d - target).days) <= c["move_in_window_days"]:
                 s += 10
-                reasons.append(f"available {d:%b %-d}")
+                reasons.append(f"available {d:%b} {d.day}")
         except ValueError:
             pass
     l["score"] = round(max(0, min(100, s)))
