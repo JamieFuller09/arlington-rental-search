@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:00+00:00",
+ "updated": "2026-12-19T16:00+00:00",
  "status": {
   "zillow": "error: DNSError: Failed to perform, curl: (6) Could not resolve host: www.zillow.com (Could not contact DNS servers). See https://curl.se",
   "craigslist": "error: DNSError: Failed to perform, curl: (6) Could not resolve host: www.craigslist.org (Could not contact DNS servers). See https://cur"
