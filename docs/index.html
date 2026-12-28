@@ -283,7 +283,7 @@ function renderCards() {
         <div class="facts">${l.beds} bd · ${l.baths} ba${l.sqft?` · ${l.sqft.toLocaleString()} sqft`:""} · ${l.home_type||"?"} · ${l.walk_min!=null?`~${Math.round(l.walk_min)} min to ${l.station}`:"location unknown"}</div>
         <div class="chips">${chip(l.parking,"parking")}${chip(l.laundry,"laundry")}${l.yard?'<span class="chip ok">yard</span>':""}${l.porch?'<span class="chip ok">porch/deck</span>':""}${l.available?`<span class="chip ${l.availOk?"ok":""}">avail ${new Date(l.available+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span>`:""}${l.reasons.filter(r=>!["yard","porch/deck"].includes(r)).map(r=>`<span class="chip">${r}</span>`).join("")}</div>
         ${l.hard.length?`<div class="facts" style="color:var(--bad)">${l.hard.join(" · ")}</div>`:""}
-        <div class="facts">${l.source}${l.active===false?" · no longer listed":""}</div>
+        <div class="facts">${l.source}${l.active===false?` · off market since ${l.off_market_since?new Date(l.off_market_since).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"?"}`:""}</div>
       </div></div>`;
   }).join("");
 }

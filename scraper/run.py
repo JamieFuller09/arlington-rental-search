@@ -17,6 +17,8 @@ from . import notify
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = {"zillow": zillow, "craigslist": craigslist}
+SOURCE_LABEL = {"zillow": "Zillow", "craigslist": "Craigslist"}  # value of listing["source"]
+MISSES_TO_REMOVE = 2  # successful scans in a row a home must be missing from before it's marked off market
 
 
 def load(p, default):
@@ -68,11 +70,20 @@ def main():
     known = db["listings"]
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     new_matches, status = [], {}
+    # listings per source that were on the market before this run (to spot a partial/blocked scan)
+    prev_active = {}
+    for l in known.values():
+        if l.get("active") is not False:
+            prev_active[l["source"]] = prev_active.get(l["source"], 0) + 1
 
     for name, mod in SOURCES.items():
         try:
             results, sess = mod.search(c)
-            status[name] = f"ok ({len(results)})"
+            prev = prev_active.get(SOURCE_LABEL[name], 0)
+            if prev >= 4 and len(results) < 0.5 * prev:
+                status[name] = f"partial ({len(results)} of ~{prev}): not counting missing homes"
+            else:
+                status[name] = f"ok ({len(results)})"
         except Exception as e:  # keep other sources running
             status[name] = f"error: {e.__class__.__name__}: {str(e)[:120]}"
             traceback.print_exc()
@@ -107,9 +118,19 @@ def main():
             sess.close()
 
     # re-score everything (criteria may have changed) and mark stale listings
+    # A home is marked off market only after it's missing from MISSES_TO_REMOVE full, successful
+    # scans of its source in a row. Failed or partial scans don't count against it.
+    counted = {SOURCE_LABEL[k] for k, v in status.items() if v.startswith("ok")}
     for l in known.values():
         l["match"], _ = evaluate(l, c)
-        l["active"] = l.get("last_seen") == now or l["source"] not in [k for k, v in status.items() if v.startswith("ok")]
+        if l.get("last_seen") == now:
+            l["misses"], l["active"] = 0, True
+            l.pop("off_market_since", None)  # back on the market (already alerted, so no re-alert)
+        elif l["source"] in counted:
+            l["misses"] = l.get("misses", 0) + 1
+            if l["misses"] >= MISSES_TO_REMOVE and l.get("active") is not False:
+                l["active"], l["off_market_since"] = False, now
+        l.setdefault("active", True)
     # homes that start matching because the criteria changed get alerted once too
     queued = {l["id"] for l in new_matches}
     new_matches += [l for l in known.values()
@@ -135,7 +156,7 @@ def main():
     db["initialized"] = True
     db_path.write_text(json.dumps(db, indent=1, default=str))
     if "--end-of-day" in sys.argv:
-        todays = sorted((l for l in known.values() if l.get("match") and not l.get("repost_of") and _local_date(l.get("first_seen")) == date.today()),
+        todays = sorted((l for l in known.values() if l.get("match") and not l.get("repost_of") and l.get("active") is not False and _local_date(l.get("first_seen")) == date.today()),
                         key=lambda l: -l.get("score", 0))
         print(f"end of day: {len(todays)} new matches today")
         if "--no-alert" not in sys.argv:
@@ -143,7 +164,7 @@ def main():
                 notify.daily_summary(todays, status, os.environ.get("SITE_URL"))
             except Exception as e:
                 print(f"daily summary failed: {e.__class__.__name__}: {e}")
-    if all(not v.startswith("ok") for v in status.values()):
+    if all(not v.startswith(("ok", "partial")) for v in status.values()):
         sys.exit("All sources failed")
 
 
