@@ -1932,7 +1932,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "repost_of": "craigslist:wo1HzHmLy44X757kGJiah4"
   }
  }
 }

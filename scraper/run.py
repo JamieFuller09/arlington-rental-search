@@ -10,6 +10,7 @@ import traceback
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from .geo import meters
 from .score import evaluate
 from .sources import craigslist, zillow
 from . import notify
@@ -28,6 +29,25 @@ def _local_date(iso):
         return datetime.fromisoformat(iso).astimezone().date()
     except (TypeError, ValueError):
         return None
+
+
+def _norm(s):
+    return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+
+def find_repost(l, known):
+    """Id of an already-alerted listing that `l` duplicates (e.g. a Craigslist repost), else None.
+    Duplicate = same normalized title and price, or within 60 m with the same beds."""
+    title = _norm(l.get("title"))
+    for oid, o in known.items():
+        if oid == l["id"] or not o.get("alerted"):
+            continue
+        if title and title == _norm(o.get("title")) and l.get("price") == o.get("price"):
+            return oid
+        if (l.get("lat") and l.get("lon") and o.get("lat") and o.get("lon") and l.get("beds") == o.get("beds")
+                and meters((l["lat"], l["lon"]), (o["lat"], o["lon"])) <= 60):
+            return oid
+    return None
 
 
 def load_env():
@@ -75,8 +95,13 @@ def main():
             l["last_seen"] = now
             ok, _ = evaluate(l, c)
             l["match"] = ok
+            if not old and ok:
+                dup = find_repost(l, known)
+                if dup:
+                    l["repost_of"], l["alerted"] = dup, True
+                    print(f"skipped repost: {l.get('address') or l.get('title')} = {dup}")
             known[l["id"]] = l
-            if ok and (not old or not old.get("alerted")):
+            if ok and not l.get("repost_of") and (not old or not old.get("alerted")):
                 new_matches.append(l)
         if hasattr(sess, "close"):
             sess.close()
@@ -88,7 +113,8 @@ def main():
     # homes that start matching because the criteria changed get alerted once too
     queued = {l["id"] for l in new_matches}
     new_matches += [l for l in known.values()
-                    if l["match"] and l["active"] is not False and not l.get("alerted") and l["id"] not in queued]
+                    if l["match"] and l["active"] is not False and not l.get("alerted") and not l.get("repost_of")
+                    and l["id"] not in queued]
 
     db.update({"updated": now, "status": status, "listings": known})
     db_path.write_text(json.dumps(db, indent=1, default=str))
@@ -109,7 +135,7 @@ def main():
     db["initialized"] = True
     db_path.write_text(json.dumps(db, indent=1, default=str))
     if "--end-of-day" in sys.argv:
-        todays = sorted((l for l in known.values() if l.get("match") and _local_date(l.get("first_seen")) == date.today()),
+        todays = sorted((l for l in known.values() if l.get("match") and not l.get("repost_of") and _local_date(l.get("first_seen")) == date.today()),
                         key=lambda l: -l.get("score", 0))
         print(f"end of day: {len(todays)} new matches today")
         if "--no-alert" not in sys.argv:
