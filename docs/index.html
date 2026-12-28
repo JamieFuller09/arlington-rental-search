@@ -250,7 +250,7 @@ function render() {
   renderSites();
   localStorage.setItem("criteria", JSON.stringify(C));
   const showAll=$("show_all").checked, showGone=$("show_gone").checked;
-  let rows = Object.values(DB.listings).map(evaluate).filter(l => !l.repost_of && (showGone || l.active !== false) && (showAll || !l.hard.length));
+  let rows = Object.values(DB.listings).map(evaluate).filter(l => (!l.repost_of || DB.listings[l.repost_of]?.active === false) && (showGone || l.active !== false) && (showAll || !l.hard.length));
   const sort=$("sort").value;
   rows.sort((a,b) => sort==="price" ? a.price-b.price : sort==="walk" ? (a.walk_min??99)-(b.walk_min??99) : sort==="new" ? (b.first_seen||"").localeCompare(a.first_seen||"") : (a.hard.length-b.hard.length) || b.score-a.score);
   const matches = rows.filter(l=>!l.hard.length).length;
