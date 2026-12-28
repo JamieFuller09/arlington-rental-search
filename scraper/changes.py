@@ -61,7 +61,7 @@ def diff(before, known, c):
             for f, label in (("beds", "bd"), ("baths", "ba")):
                 if a[f] and b[f] and a[f] != b[f]:
                     lines.append((f"{label} {b[f]:g} → {a[f]:g}", False))
-            if a["lease"] and a["lease"] != b["lease"]:
+            if a["lease"] and b["lease"] and a["lease"] != b["lease"]:  # skip the first time a lease is read
                 lines.append((f"lease: {a['lease']}", False))
         for text, ping in lines:
             out.append({"id": i, "text": text, "ping": ping})

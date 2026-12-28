@@ -80,20 +80,19 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     new_matches, status = [], {}
     before = changes.snapshot(known)  # to report new info on homes already alerted
-    # listings per source that were on the market before this run (to spot a partial/blocked scan)
-    prev_active = {}
-    for l in known.values():
-        if l.get("active") is not False:
-            prev_active[l["source"]] = prev_active.get(l["source"], 0) + 1
+    # result count of each source's last full scan (to spot a partial/blocked scan)
+    last_counts = db.setdefault("last_counts", {})
+
 
     for name, mod in SOURCES.items():
         try:
             results, sess = mod.search(c)
-            prev = prev_active.get(SOURCE_LABEL[name], 0)
+            prev = last_counts.get(name, 0)
             if prev >= 4 and len(results) < 0.5 * prev:
                 status[name] = f"partial ({len(results)} of ~{prev}): not counting missing homes"
             else:
                 status[name] = f"ok ({len(results)})"
+                last_counts[name] = len(results)
         except Exception as e:  # keep other sources running
             status[name] = f"error: {e.__class__.__name__}: {str(e)[:120]}"
             traceback.print_exc()
