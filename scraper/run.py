@@ -6,6 +6,7 @@ Run:  python -m scraper.run            (normal)
 import json
 import os
 import sys
+import time
 import traceback
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -13,12 +14,13 @@ from pathlib import Path
 from .geo import meters
 from .score import evaluate
 from .sources import craigslist, zillow
-from . import notify
+from . import changes, notify
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = {"zillow": zillow, "craigslist": craigslist}
 SOURCE_LABEL = {"zillow": "Zillow", "craigslist": "Craigslist"}  # value of listing["source"]
 MISSES_TO_REMOVE = 2  # successful scans in a row a home must be missing from before it's marked off market
+DETAILS_MAX_AGE_H = 20  # re-read each alerted home's page about once a day to catch new info
 
 
 def load(p, default):
@@ -52,6 +54,13 @@ def find_repost(l, known):
     return None
 
 
+def _hours_since(iso):
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(iso)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return float("inf")
+
+
 def load_env():
     """Read KEY=value lines from a local .env file (kept out of git)."""
     f = ROOT / ".env"
@@ -70,6 +79,7 @@ def main():
     known = db["listings"]
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     new_matches, status = [], {}
+    before = changes.snapshot(known)  # to report new info on homes already alerted
     # listings per source that were on the market before this run (to spot a partial/blocked scan)
     prev_active = {}
     for l in known.values():
@@ -103,6 +113,7 @@ def main():
                 except Exception as e:
                     l["detail_error"] = str(e)[:120]
                 l["first_seen"] = now
+                l["details_checked"] = now
             l["last_seen"] = now
             ok, _ = evaluate(l, c)
             l["match"] = ok
@@ -114,6 +125,16 @@ def main():
             known[l["id"]] = l
             if ok and not l.get("repost_of") and (not old or not old.get("alerted")):
                 new_matches.append(l)
+        # refresh details of alerted homes seen in this scan about once a day (new dates, parking...)
+        for l in [x for x in known.values() if x["source"] == SOURCE_LABEL[name] and x.get("last_seen") == now
+                  and changes.tracked(x) and _hours_since(x.get("details_checked")) >= DETAILS_MAX_AGE_H]:
+            try:
+                mod.details(l, sess)
+                l.pop("detail_error", None)
+            except Exception as e:
+                l["detail_error"] = str(e)[:120]
+            l["details_checked"] = now
+            time.sleep(2)
         if hasattr(sess, "close"):
             sess.close()
 
@@ -137,9 +158,12 @@ def main():
                     if l["match"] and l["active"] is not False and not l.get("alerted") and not l.get("repost_of")
                     and l["id"] not in queued]
 
+    queued = {l["id"] for l in new_matches}
+    updates = [ch for ch in changes.diff(before, known, c) if ch["id"] not in queued]
+
     db.update({"updated": now, "status": status, "listings": known})
     db_path.write_text(json.dumps(db, indent=1, default=str))
-    print(json.dumps(status), f"{len(new_matches)} new matches")
+    print(json.dumps(status), f"{len(new_matches)} new matches, {len(updates)} updates")
 
     first_run = not db.get("initialized")
     if new_matches and "--no-alert" not in sys.argv and not first_run:
@@ -151,6 +175,12 @@ def main():
             notify.heartbeat(status, os.environ.get("SITE_URL"))
         except Exception as e:
             print(f"heartbeat failed: {e.__class__.__name__}: {e}")
+    if updates and "--no-alert" not in sys.argv and not first_run:
+        try:
+            notify.updates(updates, known, os.environ.get("SITE_URL"))
+            changes.log_updates(db, updates, now)
+        except Exception as e:
+            print(f"updates failed: {e.__class__.__name__}: {e}")
     for l in new_matches:
         known[l["id"]]["alerted"] = True
     db["initialized"] = True
@@ -161,7 +191,7 @@ def main():
         print(f"end of day: {len(todays)} new matches today")
         if "--no-alert" not in sys.argv:
             try:
-                notify.daily_summary(todays, status, os.environ.get("SITE_URL"))
+                notify.daily_summary(todays, status, os.environ.get("SITE_URL"), changes.todays_updates(db))
             except Exception as e:
                 print(f"daily summary failed: {e.__class__.__name__}: {e}")
     if all(not v.startswith(("ok", "partial")) for v in status.values()):

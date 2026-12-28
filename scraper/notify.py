@@ -1,4 +1,5 @@
 import os
+import re
 
 from curl_cffi import requests
 
@@ -38,8 +39,8 @@ def discord(new, site_url=None):
                       timeout=30).raise_for_status()
 
 
-def daily_summary(todays, status, site_url=None):
-    """End-of-day check-in: today's new matches, or 'no new listings today'."""
+def daily_summary(todays, status, site_url=None, todays_updates=()):
+    """End-of-day check-in: today's new matches, or 'no new listings today', plus a count of updates."""
     hook = os.environ.get("DISCORD_WEBHOOK_URL")
     if not hook:
         return
@@ -50,11 +51,44 @@ def daily_summary(todays, status, site_url=None):
                  for l in todays[:10]]
         more = f"\n…and {len(todays) - 10} more" if len(todays) > 10 else ""
         msg = f"@everyone 🌙 End of day: {len(todays)} new matching home(s) today\n" + "\n".join(lines) + more
+    if todays_updates:
+        n = len(todays_updates)
+        msg += f"\nAlso {n} update{'s' if n != 1 else ''} today on homes you've seen (posted above)."
     if site_url:
         msg += f"\nAll matches: {site_url}"
     # ping only when there is something new; the quiet "no new listings" check-in doesn't ping
     mentions = EVERYONE if todays else {"parse": []}
     requests.post(hook, json={"content": msg[:1990], "allowed_mentions": mentions}, timeout=30).raise_for_status()
+
+
+def update_lines(changes, known):
+    """One line per change: '• address: text — <url>'."""
+    lines = []
+    for ch in changes:
+        l = known[ch["id"]]
+        name = re.sub(r",\s*Arlington,\s*VA\s*\d*$", "", l.get("address") or l.get("title") or "")
+        lines.append(f"• {name}: {ch['text']} — <{l['url']}>")
+    return lines
+
+
+def updates(changes, known, site_url=None, post=True):
+    """Post '📝 Updates on homes you've seen' (20 lines per message). Pings only for good news.
+    Returns the message texts (so they can be checked without posting: post=False)."""
+    hook = os.environ.get("DISCORD_WEBHOOK_URL")
+    lines = update_lines(changes, known)
+    ping = any(ch["ping"] for ch in changes)
+    msgs = []
+    for i in range(0, len(lines), 20):
+        head = ("@everyone " if ping and i == 0 else "") + ("📝 **Updates on homes you've seen**" if i == 0 else "📝 (continued)")
+        msg = head + "\n" + "\n".join(lines[i:i + 20])
+        if site_url and i + 20 >= len(lines):
+            msg += f"\nAll matches: {site_url}"
+        msgs.append(msg[:1990])
+    if post and hook:
+        for i, msg in enumerate(msgs):
+            requests.post(hook, json={"content": msg, "allowed_mentions": EVERYONE if ping and i == 0 else {"parse": []}},
+                          timeout=30).raise_for_status()
+    return msgs
 
 
 def heartbeat(status, site_url=None):
