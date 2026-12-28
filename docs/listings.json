@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:39+00:00",
+ "updated": "2026-12-28T16:45+00:00",
  "status": {
   "zillow": "ok (33)",
   "craigslist": "ok (4)"
@@ -36,7 +36,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:12086779": {
    "id": "zillow:12086779",
@@ -77,7 +78,8 @@
    ],
    "match": false,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 1
   },
   "zillow:12068416": {
    "id": "zillow:12068416",
@@ -92,7 +94,7 @@
    "home_type": "house",
    "sqft": 2356,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -108,7 +110,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12069155": {
    "id": "zillow:12069155",
@@ -123,7 +126,7 @@
    "home_type": "house",
    "sqft": 1519,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -139,7 +142,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12056479": {
    "id": "zillow:12056479",
@@ -154,7 +158,7 @@
    "home_type": "house",
    "sqft": 1404,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "available": "2027-02-01",
@@ -178,7 +182,8 @@
    ],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 0
   },
   "zillow:51819673": {
    "id": "zillow:51819673",
@@ -193,7 +198,7 @@
    "home_type": "house",
    "sqft": 2500,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -209,7 +214,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12091701": {
    "id": "zillow:12091701",
@@ -224,7 +230,7 @@
    "home_type": "house",
    "sqft": 2600,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -240,7 +246,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12060970": {
    "id": "zillow:12060970",
@@ -255,7 +262,7 @@
    "home_type": "house",
    "sqft": 2952.0,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -274,7 +281,8 @@
    "laundry_ok": null,
    "photo": "https://photos.zillowstatic.com/fp/8fffe56ca90190a9cbe34cd8df0008e4-p_e.jpg",
    "days_listed": 125,
-   "price_changed": "2026-12-28T16:36+00:00"
+   "price_changed": "2026-12-28T16:36+00:00",
+   "misses": 0
   },
   "zillow:434579": {
    "id": "zillow:434579",
@@ -306,7 +314,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:12078375": {
    "id": "zillow:12078375",
@@ -321,7 +330,7 @@
    "home_type": "house",
    "sqft": 1008,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -342,7 +351,8 @@
    ],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 0
   },
   "zillow:12070581": {
    "id": "zillow:12070581",
@@ -373,7 +383,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:12087271": {
    "id": "zillow:12087271",
@@ -404,7 +415,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:51848050": {
    "id": "zillow:51848050",
@@ -419,7 +431,7 @@
    "home_type": "house",
    "sqft": 2556,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -435,7 +447,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:434529": {
    "id": "zillow:434529",
@@ -450,7 +463,7 @@
    "home_type": "townhouse",
    "sqft": 2044,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Rosslyn",
@@ -466,7 +479,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:51819871": {
    "id": "zillow:51819871",
@@ -481,7 +495,7 @@
    "home_type": "townhouse",
    "sqft": 2508,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -497,7 +511,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12079361": {
    "id": "zillow:12079361",
@@ -536,7 +551,8 @@
    ],
    "match": false,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 1
   },
   "zillow:12070737": {
    "id": "zillow:12070737",
@@ -551,7 +567,7 @@
    "home_type": "house",
    "sqft": 1650.0,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-11-24",
@@ -574,7 +590,8 @@
    "laundry_ok": true,
    "photo": "https://photos.zillowstatic.com/fp/61b12332b96bd4a3e24e19a463b4b74f-p_e.jpg",
    "days_listed": 1,
-   "price_changed": "2026-12-28T16:36+00:00"
+   "price_changed": "2026-12-28T16:36+00:00",
+   "misses": 0
   },
   "zillow:12078917": {
    "id": "zillow:12078917",
@@ -614,7 +631,8 @@
    ],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 1
   },
   "zillow:12078919": {
    "id": "zillow:12078919",
@@ -652,7 +670,8 @@
    ],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 1
   },
   "zillow:12073550": {
    "id": "zillow:12073550",
@@ -667,7 +686,7 @@
    "home_type": "house",
    "sqft": 1008,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Ballston",
@@ -683,7 +702,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12091617": {
    "id": "zillow:12091617",
@@ -715,7 +735,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:121900696": {
    "id": "zillow:121900696",
@@ -730,7 +751,7 @@
    "home_type": "house",
    "sqft": 3308,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -746,7 +767,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12104393": {
    "id": "zillow:12104393",
@@ -761,7 +783,7 @@
    "home_type": "house",
    "sqft": 1768.0,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "available": "2027-02-14",
@@ -788,7 +810,8 @@
    "laundry_ok": true,
    "photo": "https://photos.zillowstatic.com/fp/5ed2d2b091b52861f20764b394ca582b-p_e.jpg",
    "days_listed": 8,
-   "price_changed": "2026-12-18T18:00+00:00"
+   "price_changed": "2026-12-18T18:00+00:00",
+   "misses": 0
   },
   "zillow:59701737": {
    "id": "zillow:59701737",
@@ -820,7 +843,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 1
   },
   "zillow:12104209": {
    "id": "zillow:12104209",
@@ -835,7 +859,7 @@
    "home_type": "house",
    "sqft": 1972,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -854,7 +878,8 @@
    "reasons": [],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 0
   },
   "zillow:12092944": {
    "id": "zillow:12092944",
@@ -869,7 +894,7 @@
    "home_type": "house",
    "sqft": 1637.0,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Virginia Square",
@@ -888,7 +913,8 @@
    "laundry_ok": null,
    "photo": "https://photos.zillowstatic.com/fp/e3ca6412ffd836034b02faa5a11529b8-p_e.jpg",
    "days_listed": 73,
-   "price_changed": "2026-12-28T16:36+00:00"
+   "price_changed": "2026-12-28T16:36+00:00",
+   "misses": 0
   },
   "zillow:12073441": {
    "id": "zillow:12073441",
@@ -903,7 +929,7 @@
    "home_type": "house",
    "sqft": 1318,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Ballston",
@@ -919,7 +945,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12086718": {
    "id": "zillow:12086718",
@@ -934,7 +961,7 @@
    "home_type": "house",
    "sqft": 1696,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "available": "2026-11-20",
@@ -957,7 +984,8 @@
    ],
    "match": true,
    "parking_ok": false,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 0
   },
   "zillow:51819889": {
    "id": "zillow:51819889",
@@ -972,7 +1000,7 @@
    "home_type": "townhouse",
    "sqft": 2472,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "East Falls Church",
@@ -988,7 +1016,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:12085597": {
    "id": "zillow:12085597",
@@ -1003,7 +1032,7 @@
    "home_type": "house",
    "sqft": 2220,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "has_parking": true,
@@ -1025,7 +1054,8 @@
    ],
    "match": true,
    "parking_ok": true,
-   "laundry_ok": true
+   "laundry_ok": true,
+   "misses": 0
   },
   "zillow:12103498": {
    "id": "zillow:12103498",
@@ -1040,7 +1070,7 @@
    "home_type": "house",
    "sqft": 1960,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "alerted": true,
    "active": true,
    "station": "Pentagon City",
@@ -1056,7 +1086,8 @@
    "reasons": [],
    "match": false,
    "parking_ok": null,
-   "laundry_ok": null
+   "laundry_ok": null,
+   "misses": 0
   },
   "zillow:51818488": {
    "id": "zillow:51818488",
@@ -1080,7 +1111,7 @@
    "lease": "1 Year",
    "available": "2026-12-13",
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "has_yard": false,
    "has_porch": false,
    "parking_ok": null,
@@ -1092,7 +1123,8 @@
    "notes": [],
    "reasons": [],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "craigslist:wCHmy8j68RGOhoCmMU2cDA": {
    "id": "craigslist:wCHmy8j68RGOhoCmMU2cDA",
@@ -1127,7 +1159,8 @@
    "notes": [],
    "reasons": [],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 1
   },
   "craigslist:99uWfe9oaWF8Bc51TmM2th": {
    "id": "craigslist:99uWfe9oaWF8Bc51TmM2th",
@@ -1147,7 +1180,7 @@
    "has_parking": true,
    "has_laundry": true,
    "first_seen": "2026-12-18T17:30+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Rosslyn",
    "walk_min": 31.9,
    "walk_to_anchor_min": 48.6,
@@ -1165,7 +1198,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "craigslist:Ilqn-j768RGKYfcnvtyhEw": {
    "id": "craigslist:Ilqn-j768RGKYfcnvtyhEw",
@@ -1202,7 +1236,8 @@
     "yard"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 1
   },
   "craigslist:wo1HzHmLy44X757kGJiah4": {
    "id": "craigslist:wo1HzHmLy44X757kGJiah4",
@@ -1239,7 +1274,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "misses": 1
   },
   "zillow:2088952094": {
    "id": "zillow:2088952094",
@@ -1264,7 +1300,7 @@
    "lease": "1 Year",
    "available": "2026-12-01",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 64.4,
    "walk_to_anchor_min": 74.1,
@@ -1282,7 +1318,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12108201": {
    "id": "zillow:12108201",
@@ -1322,7 +1359,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 1
   },
   "zillow:12095837": {
    "id": "zillow:12095837",
@@ -1346,7 +1384,7 @@
    "description": "This bright and airy 5 bedroom and 4 bath is ready for a new family. Separate Dining room, breakfast room, living room and sun room/play room, along with a full bath are all on the 1st floor! The spacious Master bedroom features a beautiful master bath with a sunken tub. Hardwood floors run throughout the upper living areas. Fully finished newly tiled basement with an au-pair suite & an additional room for an office or bedroom, for a total of 5 bedrooms. One of the largest lots in Columbia Forest. Air conditioning in each room. Unfurnished.\n\nTenant is responsible for all utilities, including electricity, gas, water, and internet services, as well as routine lawn care and landscaping, including mowing the front and backyard during the growing season.\n\nTenant is expected to maintain the property in a clean, well-kept condition and is responsible for damage caused by negligence or misuse. The landlord remains responsible for necessary repairs resulting from normal wear and tear.\n\nThe property is fully fenced and gated, offering additional privacy.",
    "lease": "1 Year",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Ballston",
    "walk_min": 54.9,
    "walk_to_anchor_min": 67.4,
@@ -1365,7 +1403,8 @@
    ],
    "match": false,
    "active": true,
-   "price_changed": "2026-12-28T16:36+00:00"
+   "price_changed": "2026-12-28T16:36+00:00",
+   "misses": 0
   },
   "zillow:51697382": {
    "id": "zillow:51697382",
@@ -1390,7 +1429,7 @@
    "lease": "1 Year",
    "available": "2026-12-11",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 42.9,
    "walk_to_anchor_min": 63.0,
@@ -1405,7 +1444,8 @@
    "notes": [],
    "reasons": [],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12101830": {
    "id": "zillow:12101830",
@@ -1430,7 +1470,7 @@
    "lease": "1 Year",
    "available": "2026-12-09",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 44.0,
    "walk_to_anchor_min": 67.7,
@@ -1448,7 +1488,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12101922": {
    "id": "zillow:12101922",
@@ -1473,7 +1514,7 @@
    "lease": "1 Month",
    "available": "2026-12-05",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 44.9,
    "walk_to_anchor_min": 63.9,
@@ -1492,7 +1533,8 @@
    ],
    "match": false,
    "active": true,
-   "price_changed": "2026-12-28T16:36+00:00"
+   "price_changed": "2026-12-28T16:36+00:00",
+   "misses": 0
   },
   "zillow:12101883": {
    "id": "zillow:12101883",
@@ -1517,7 +1559,7 @@
    "lease": "Contact For Details",
    "available": "2027-02-01",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 47.8,
    "walk_to_anchor_min": 65.9,
@@ -1535,7 +1577,8 @@
     "Clarendon"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:2088441239": {
    "id": "zillow:2088441239",
@@ -1559,7 +1602,7 @@
    "lease": "Contact For Details",
    "available": "2026-12-03",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 42.2,
    "walk_to_anchor_min": 72.6,
@@ -1574,7 +1617,8 @@
    "notes": [],
    "reasons": [],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12096138": {
    "id": "zillow:12096138",
@@ -1599,7 +1643,7 @@
    "lease": "Contact For Details",
    "available": "2026-12-01",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Ballston",
    "walk_min": 67.0,
    "walk_to_anchor_min": 78.2,
@@ -1617,7 +1661,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12107113": {
    "id": "zillow:12107113",
@@ -1641,7 +1686,7 @@
    "description": "Arlington, VA - House - $4,600.00 Available October 2026\nRenovated 4 bedroom / 2 bathroom detached Cape Cod in desirable Addison Heights with an attached car garage and charming covered front porch. Spacious living room features a wood-burning fireplace (decorative only). Updated kitchen offers stainless steel appliances, stylish backsplash, abundant cabinetry, and generous counter space. Two bedrooms are conveniently located on the main level, while the upper level features two additional bedrooms, including a spacious primary suite with an ensuite bath, double vanity, and ceiling fan. Lower level includes a large recreation room and laundry area. Enjoy the expansive backyard with patio, perfect for outdoor entertaining. Conveniently located near Pentagon City Metro, shopping, dining, and major commuter routes. Must See! Available 10/09/2026.",
    "lease": "Contact For Details",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 17.6,
    "walk_to_anchor_min": 71.5,
@@ -1658,7 +1703,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "misses": 0
   },
   "zillow:12094501": {
    "id": "zillow:12094501",
@@ -1682,7 +1728,7 @@
    "description": "Arlington, VA - Single Family Home - $3,750.00 Available September 2026\nBeautiful detached home in Arlington, VA, offering a comfortable and versatile floor plan with 4 bedrooms and 2 full bathrooms. The main level welcomes you with a spacious living room and a well-appointed eat-in kitchen, providing a great space for everyday living and entertaining. Two bedrooms and a full bathroom are conveniently located on the main level, along with a laundry area for added convenience. The upper level features two additional bedrooms and a second full bathroom. Step outside to enjoy the patio and fully fenced backyard, providing a wonderful private outdoor space for relaxing, dining, gardening, or entertaining. Ideally located near shopping, restaurants, parks, and major commuter routes. Move-in ready! Pets considered on a case-by-case basis.",
    "lease": "Contact For Details",
    "first_seen": "2026-12-18T18:26+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Pentagon City",
    "walk_min": 48.4,
    "walk_to_anchor_min": 61.3,
@@ -1700,7 +1746,8 @@
     "porch/deck"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12088083": {
    "id": "zillow:12088083",
@@ -1744,7 +1791,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "misses": 1
   },
   "craigslist:gF-W-SP78RG3yI38y0Ys_Q": {
    "id": "craigslist:gF-W-SP78RG3yI38y0Ys_Q",
@@ -1780,7 +1828,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "misses": 1
   },
   "craigslist:iGq4DEX78RG3R7qtHcKTiA": {
    "id": "craigslist:iGq4DEX78RG3R7qtHcKTiA",
@@ -1799,7 +1848,7 @@
    "home_type": "house",
    "has_laundry": true,
    "first_seen": "2026-12-19T02:00+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "Virginia Square",
    "walk_min": 40.1,
    "walk_to_anchor_min": 44.2,
@@ -1816,7 +1865,8 @@
     "yard"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "zillow:12069766": {
    "id": "zillow:12069766",
@@ -1841,7 +1891,7 @@
    "lease": "Contact For Details",
    "available": "2027-02-15",
    "first_seen": "2026-12-28T16:36+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "East Falls Church",
    "walk_min": 10.3,
    "walk_to_anchor_min": 81.4,
@@ -1859,7 +1909,8 @@
    ],
    "match": true,
    "active": true,
-   "alerted": true
+   "alerted": true,
+   "misses": 0
   },
   "craigslist:aPB3nBbpKLXzB18pnpXnj2": {
    "id": "craigslist:aPB3nBbpKLXzB18pnpXnj2",
@@ -1879,7 +1930,7 @@
    "has_laundry": true,
    "available": "2026-12-28",
    "first_seen": "2026-12-28T16:36+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "East Falls Church",
    "walk_min": 28.6,
    "walk_to_anchor_min": 58.9,
@@ -1896,7 +1947,8 @@
     "yard"
    ],
    "match": false,
-   "active": true
+   "active": true,
+   "misses": 0
   },
   "craigslist:nsHAz6S1SiPJ4ooHUUTgci": {
    "id": "craigslist:nsHAz6S1SiPJ4ooHUUTgci",
@@ -1916,7 +1968,7 @@
    "has_parking": true,
    "has_laundry": true,
    "first_seen": "2026-12-28T16:36+00:00",
-   "last_seen": "2026-12-28T16:39+00:00",
+   "last_seen": "2026-12-28T16:45+00:00",
    "station": "East Falls Church",
    "walk_min": 10.6,
    "walk_to_anchor_min": 76.4,
@@ -1933,7 +1985,8 @@
    "match": true,
    "active": true,
    "alerted": true,
-   "repost_of": "craigslist:wo1HzHmLy44X757kGJiah4"
+   "repost_of": "craigslist:wo1HzHmLy44X757kGJiah4",
+   "misses": 0
   }
  }
 }
